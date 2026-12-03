@@ -1,0 +1,17 @@
+title: Synthetic SOC Lab Authentication Failure
+id: 350a3fb5-6fca-4e86-8ae1-606268ca9821
+status: experimental
+description: Detects a deliberately labeled synthetic JSON event only.
+author: Enterprise Cybersecurity Operations contributors
+date: 2026-12-04
+logsource:
+  product: linux
+  service: portfolio_lab
+detection:
+  selection:
+    portfolio_lab: synthetic-v1
+    event_type: auth_failure
+  condition: selection
+falsepositives:
+  - Authorized portfolio test events
+level: medium

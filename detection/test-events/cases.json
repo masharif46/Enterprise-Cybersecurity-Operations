@@ -1,0 +1,6 @@
+[
+  {"name":"auth-failure", "event_type":"auth_failure", "expected_rule":100101, "level":7},
+  {"name":"policy-violation", "event_type":"policy_violation", "expected_rule":100102, "level":8},
+  {"name":"integrity-notice", "event_type":"integrity_notice", "expected_rule":100103, "level":7},
+  {"name":"benign-heartbeat", "event_type":"heartbeat", "expected_rule":100100, "level":0}
+]

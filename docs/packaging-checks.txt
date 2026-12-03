@@ -1,0 +1,31 @@
+python3 -m unittest discover -s tests -v
+test_benign_alert (test_security_lab.Detection.test_benign_alert) ... ok
+test_duplicate_rules (test_security_lab.Detection.test_duplicate_rules) ... ok
+test_extra_event (test_security_lab.Detection.test_extra_event) ... ok
+test_missing_alert (test_security_lab.Detection.test_missing_alert) ... ok
+test_positive_and_negative (test_security_lab.Detection.test_positive_and_negative) ... ok
+test_scope (test_security_lab.Detection.test_scope) ... ok
+test_wrong_rule (test_security_lab.Detection.test_wrong_rule) ... ok
+test_ci_missing (test_security_lab.Evidence.test_ci_missing) ... ok
+test_ci_pass (test_security_lab.Evidence.test_ci_pass) ... ok
+test_ci_skip (test_security_lab.Evidence.test_ci_skip) ... ok
+test_pcap (test_security_lab.Evidence.test_pcap) ... ok
+test_recap (test_security_lab.Evidence.test_recap) ... ok
+test_recap_missing (test_security_lab.Evidence.test_recap_missing) ... ok
+test_static (test_security_lab.Evidence.test_static) ... ok
+test_manager (test_security_lab.Preparation.test_manager) ... ok
+test_no_privileged (test_security_lab.Preparation.test_no_privileged) ... ok
+test_no_public_ports (test_security_lab.Preparation.test_no_public_ports) ... ok
+test_password_unique (test_security_lab.Preparation.test_password_unique) ... ok
+test_unknown_upstream (test_security_lab.Preparation.test_unknown_upstream) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.027s
+
+OK
+Static checks: {"json": 1, "python": 13, "shell": 2, "xml_svg": 2, "yaml": 7}
+python3 scripts/validate.py
+Static checks: {"json": 1, "python": 13, "shell": 2, "xml_svg": 2, "yaml": 7}
+
+Workflow trigger structure and five job names checked.
+External engines were not executed; Docker, Ansible and live GitHub/AWS access unavailable in packaging environment.

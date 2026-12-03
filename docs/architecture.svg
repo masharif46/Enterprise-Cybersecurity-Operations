@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+ <title id="title">Enterprise Cybersecurity Operations lab architecture</title><desc id="desc">Synthetic test events and optional local endpoint feed Wazuh manager, indexer and dashboard; independent tools provide defensive validation.</desc>
+ <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8fb0cd"/></marker></defs>
+ <rect width="1000" height="520" rx="20" fill="#091321"/>
+ <g font-family="system-ui,sans-serif" fill="#f1f5f9">
+ <text x="38" y="43" font-size="23" font-weight="700">Enterprise Cybersecurity Operations</text><text x="38" y="66" font-size="13" fill="#a5b8cc">Single-node, isolated defensive lab / proposed architecture</text>
+ <rect x="32" y="84" width="936" height="270" rx="12" fill="#102137" stroke="#31465e" stroke-dasharray="6 4"/>
+ <text x="50" y="108" font-size="12" fill="#7dd3fc">LOCAL DISPOSABLE VM  /  LOOPBACK-ONLY PUBLISHED PORTS</text>
+ <g fill="#172b43" stroke="#426484"><rect x="52" y="137" width="200" height="62" rx="9"/><rect x="52" y="232" width="200" height="62" rx="9"/><rect x="322" y="174" width="180" height="78" rx="9"/><rect x="565" y="174" width="165" height="78" rx="9"/><rect x="790" y="174" width="157" height="78" rx="9"/></g>
+ <g text-anchor="middle" font-size="15" font-weight="600"><text x="152" y="161">Synthetic events</text><text x="152" y="256">Optional Linux agent</text><text x="412" y="201">Wazuh manager</text><text x="647" y="201">Wazuh indexer</text><text x="869" y="201">Dashboard</text></g>
+ <g text-anchor="middle" font-size="12" fill="#a5b8cc"><text x="152" y="182">JSON + native FIM canary</text><text x="152" y="277">Audit / inventory / SCA</text><text x="412" y="225">Rules / alerts / FIM</text><text x="647" y="225">TLS / indexed events</text><text x="869" y="225">localhost:8443</text></g>
+ <g stroke="#8fb0cd" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M252 168H286V195H318"/><path d="M252 262H286V233H318"/><path d="M502 213H560"/><path d="M730 213H785"/></g>
+ <text x="50" y="332" font-size="12" fill="#a5b8cc">No active response; real endpoint enrollment and package vulnerability assessment are separate exercises.</text>
+ <g fill="#0f2930" stroke="#327c78"><rect x="32" y="380" width="220" height="90" rx="9"/><rect x="270" y="380" width="220" height="90" rx="9"/><rect x="508" y="380" width="220" height="90" rx="9"/><rect x="746" y="380" width="222" height="90" rx="9"/></g>
+ <g font-weight="650" font-size="15" text-anchor="middle"><text x="142" y="408">Linux baseline</text><text x="380" y="408">Offline detection</text><text x="618" y="408">Security CI</text><text x="857" y="408">Evidence</text></g>
+ <g font-size="12" fill="#b3d7d4" text-anchor="middle"><text x="142" y="432">Ansible / auditd</text><text x="380" y="432">Suricata / YARA / Sigma</text><text x="618" y="432">Trivy / Gitleaks / tests</text><text x="857" y="432">Triage / runbooks / reports</text></g>
+ <text x="38" y="500" font-size="12" fill="#a5b8cc">Independent engineering portfolio. No production deployment, threat detection coverage or compliance claim.</text></g>
+</svg>

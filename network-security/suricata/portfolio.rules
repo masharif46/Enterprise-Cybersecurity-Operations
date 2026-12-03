@@ -1,0 +1,1 @@
+alert udp any any -> any any (msg:"SOC lab harmless marker"; content:"SOC-LAB-CANARY-v1"; sid:1000001; rev:1;)

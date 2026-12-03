@@ -1,0 +1,20 @@
+---
+- name: Apply scoped baseline to a disposable Linux VM or isolated staging tree
+  hosts: security_lab
+  gather_facts: true
+  any_errors_fatal: true
+  vars:
+    baseline_mode: stage
+    stage_root: ""
+  pre_tasks:
+    - name: Require explicit lab authorization
+      ansible.builtin.assert:
+        that:
+          - lab_authorized | default(false) | bool
+          - baseline_mode in ['stage', 'vm']
+          - baseline_mode != 'stage' or stage_root is match('^/tmp/soc-baseline-[A-Za-z0-9._-]+$')
+          - baseline_mode != 'vm' or lookup('env', 'CONFIRM_LAB') == 'YES'
+          - baseline_mode != 'vm' or ansible_os_family in ['Debian', 'RedHat']
+        fail_msg: "Use a disposable VM with explicit authorization, or a temporary staging directory."
+  roles:
+    - linux_hardening

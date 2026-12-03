@@ -1,0 +1,35 @@
+# Optional equivalent offline validation for GitLab; no cloud secrets required.
+stages: [validate, security]
+static:
+  stage: validate
+  image: python:3.12-slim
+  before_script:
+    - python -m pip install -r requirements.txt
+  script:
+    - python -m unittest discover -s tests -v
+    - python scripts/validate.py
+ansible_stage:
+  stage: validate
+  image: python:3.12-slim
+  before_script:
+    - python -m pip install -r requirements-ansible.txt
+  script:
+    - python scripts/ansible_check.py
+  artifacts:
+    when: always
+    paths: [evidence/raw/ansible-*.json]
+    expire_in: 14 days
+secrets:
+  stage: security
+  image:
+    name: ghcr.io/gitleaks/gitleaks:v8.30.1
+    entrypoint: ['']
+  script:
+    - gitleaks dir . --redact=100 --no-banner
+filesystem:
+  stage: security
+  image:
+    name: aquasec/trivy:0.76.2
+    entrypoint: ['']
+  script:
+    - trivy fs --scanners vuln,misconfig,secret --severity HIGH,CRITICAL --exit-code 1 .

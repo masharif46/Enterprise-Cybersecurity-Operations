@@ -1,0 +1,23 @@
+<group name="portfolio_lab,">
+  <rule id="100100" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="portfolio_lab">^synthetic-v1$</field>
+    <description>Portfolio synthetic event family</description>
+  </rule>
+  <rule id="100101" level="7">
+    <if_sid>100100</if_sid>
+    <field name="event_type">^auth_failure$</field>
+    <description>Portfolio synthetic authentication failure</description>
+    <group>authentication_failed,</group>
+  </rule>
+  <rule id="100102" level="8">
+    <if_sid>100100</if_sid>
+    <field name="event_type">^policy_violation$</field>
+    <description>Portfolio synthetic security policy violation</description>
+  </rule>
+  <rule id="100103" level="7">
+    <if_sid>100100</if_sid>
+    <field name="event_type">^integrity_notice$</field>
+    <description>Portfolio synthetic integrity notice (not native FIM)</description>
+  </rule>
+</group>

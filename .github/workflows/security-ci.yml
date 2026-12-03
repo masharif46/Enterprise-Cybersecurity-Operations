@@ -1,0 +1,104 @@
+name: Security CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: security-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  static:
+    name: Static and unit checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: |
+          set -o pipefail
+          mkdir -p evidence/raw
+          make test validate 2>&1 | tee evidence/raw/static-checks.txt
+      - uses: actions/upload-artifact@v7.0.0
+        if: always()
+        with:
+          name: static-checks
+          path: evidence/raw/static-checks.txt
+          if-no-files-found: warn
+          retention-days: 14
+  ansible:
+    name: Ansible staging idempotence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-ansible.txt
+      - run: make ansible-stage
+      - uses: actions/upload-artifact@v7.0.0
+        if: always()
+        with:
+          name: ansible-staging-summary
+          path: evidence/raw/ansible-*.json
+          if-no-files-found: warn
+          retention-days: 14
+  secrets:
+    name: Secrets scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: make secrets
+  filesystem:
+    name: Trivy filesystem scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          mkdir -p evidence/raw
+          make scan 2>&1 | tee evidence/raw/trivy-scan.txt
+      - uses: actions/upload-artifact@v7.0.0
+        if: always()
+        with:
+          name: trivy-filesystem-scan
+          path: evidence/raw/trivy-scan.txt
+          if-no-files-found: warn
+          retention-days: 14
+  offline:
+    name: Offline detection engines
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y suricata yara
+      - run: make yara suricata
+      - uses: actions/upload-artifact@v7.0.0
+        if: always()
+        with:
+          name: offline-detection-summary
+          path: |
+            evidence/raw/suricata-*.json
+            evidence/raw/yara-*.json
+          if-no-files-found: warn
+          retention-days: 14

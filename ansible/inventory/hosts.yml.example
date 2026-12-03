@@ -1,0 +1,9 @@
+all:
+  children:
+    security_lab:
+      hosts:
+        disposable-linux-vm:
+          ansible_host: 192.0.2.10 # Replace with the private address of YOUR lab VM.
+          ansible_user: labuser
+          ansible_become: true
+          lab_authorized: false # Change to true after taking a VM snapshot.

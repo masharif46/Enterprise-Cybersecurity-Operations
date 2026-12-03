@@ -1,0 +1,50 @@
+---
+- name: Select dedicated baseline paths
+  ansible.builtin.set_fact:
+    baseline_root: "{{ stage_root if baseline_mode == 'stage' else '/var/lib/portfolio-soc' }}"
+- name: Create a restricted lab data directory
+  ansible.builtin.file:
+    path: "{{ baseline_root }}"
+    state: directory
+    mode: '0700'
+- name: Create baseline and evidence directories
+  ansible.builtin.file:
+    path: "{{ baseline_root }}/{{ item }}"
+    state: directory
+    mode: '0700'
+  loop: [config, evidence, monitored]
+- name: Create a restricted baseline marker
+  ansible.builtin.copy:
+    content: "Authorized defensive lab only\n"
+    dest: "{{ baseline_root }}/monitored/baseline.txt"
+    mode: '0600'
+- name: Stage a candidate SSH policy for manual review
+  ansible.builtin.copy:
+    src: sshd-portfolio.conf
+    dest: "{{ baseline_root }}/config/sshd-portfolio.conf"
+    mode: '0600'
+- name: Stage an audit policy for the lab-owned directory
+  ansible.builtin.template:
+    src: portfolio.rules.j2
+    dest: "{{ baseline_root }}/config/portfolio.rules"
+    mode: '0600'
+- name: Install defensive utilities only on authorized VMs
+  ansible.builtin.package:
+    name: "{{ ['auditd'] if ansible_os_family == 'Debian' else ['audit'] }}"
+    state: present
+  when: baseline_mode == 'vm'
+- name: Install audit rule for the lab-owned directory (VM only)
+  ansible.builtin.template:
+    src: portfolio.rules.j2
+    dest: /etc/audit/rules.d/90-portfolio-soc.rules
+    owner: root
+    group: root
+    mode: '0640'
+  when: baseline_mode == 'vm'
+- name: Check private marker permissions
+  ansible.builtin.stat:
+    path: "{{ baseline_root }}/monitored/baseline.txt"
+  register: marker
+- name: Verify the marker is private
+  ansible.builtin.assert:
+    that: ["marker.stat.mode == '0600'", "marker.stat.isreg"]
