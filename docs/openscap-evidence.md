@@ -10,35 +10,33 @@ For Ubuntu 24.04, Canonical's Ubuntu Security Guide (USG) supports CIS audit pro
 
 ## Run a read-only Ubuntu USG audit
 
-Check your Pro subscription status and enable USG:
+Install the Pro client, attach this disposable VM to an Ubuntu Pro subscription, then enable USG. `pro status` currently reports this host as unattached, so `pro enable usg` cannot work until attachment is complete. `pro attach` may display a one-time URL and code; enter it on Ubuntu's site and keep the code private.
 
 ```bash
-sudo pro status
 sudo apt update
 sudo apt install ubuntu-advantage-tools
+sudo pro attach
+sudo pro status --all
 sudo pro enable usg
 sudo apt install usg
 ```
 
-If prompted to attach Ubuntu Pro, complete that in accordance with your organization's account policy. Then run an audit profile. `usg audit` assesses the host; do not use `usg fix` for evidence collection.
+Then run an audit profile. `usg audit` assesses the host; do not use `usg fix` for evidence collection. If you do not have an Ubuntu Pro subscription, skip the USG path and use OpenSCAP with a matching Ubuntu 24.04 SCAP data stream as described below; do not use a 22.04 data stream for this host.
 
 ```bash
 sudo usg audit cis_level1_server
 ```
 
-USG creates both XML and HTML files in `/var/lib/usg/`. Identify the newest XML result:
+USG creates both XML and HTML files in `/var/lib/usg/`. The command below finds the newest USG result and copies it without requiring you to type a placeholder filename:
 
 ```bash
-sudo find /var/lib/usg -type f -name '*.xml' -printf '%T@ %p\n' |
-  sort -nr | head
-```
-
-Copy the actual result file into the ignored, private evidence directory. Replace the placeholder with the path shown by `find`:
-
-```bash
+usg_result=$(find /var/lib/usg -type f -name 'usg-results-*.xml' -printf '%T@ %p\n' |
+  sort -nr | head -n 1 | cut -d' ' -f2-)
+test -n "$usg_result" || { echo 'No USG result XML found under /var/lib/usg' >&2; exit 1; }
+printf 'Copying actual result: %s\n' "$usg_result"
 install -d -m 700 evidence/raw
 sudo install -o "$(id -un)" -g "$(id -gn)" -m 600 \
-  /var/lib/usg/<actual-result>.xml evidence/raw/openscap-results.xml
+  "$usg_result" evidence/raw/openscap-results.xml
 ```
 
 Validate the file with the repository parser:
@@ -51,17 +49,31 @@ The parser checks that the XML contains one XCCDF 1.2 `TestResult` and summarize
 
 ## Using OpenSCAP directly
 
-For another supported Linux distribution, install OpenSCAP and the distribution's matching SCAP content. List the content's profiles with `oscap info`, then run an evaluation without remediation:
+Use this route only when a matching data stream is already installed. On Ubuntu 24.04, the file must be named `ssg-ubuntu2404-ds.xml`; do not substitute a 22.04 file. Check for the matching file and inspect the actual profiles before scanning:
 
 ```bash
-oscap info /path/to/matching-datastream.xml
+scap_file=$(find /usr/share/xml/scap/ssg/content -maxdepth 1 -type f \
+  -name 'ssg-ubuntu2404-ds.xml' -print -quit 2>/dev/null)
+if [ -z "$scap_file" ]; then
+  echo 'No Ubuntu 24.04 SCAP data stream installed. Use the USG path above or install matching Ubuntu 24.04 content.' >&2
+  exit 1
+fi
+oscap info "$scap_file"
+```
+
+If `oscap info` lists the `cis_level1_server` profile, run this read-only evaluation:
+
+```bash
+scap_file=$(find /usr/share/xml/scap/ssg/content -maxdepth 1 -type f \
+  -name 'ssg-ubuntu2404-ds.xml' -print -quit 2>/dev/null)
+test -n "$scap_file" || { echo 'No Ubuntu 24.04 SCAP data stream installed' >&2; exit 1; }
 sudo oscap xccdf eval \
-  --profile PROFILE_ID \
+  --profile cis_level1_server \
   --results /tmp/openscap-results.xml \
-  /path/to/matching-datastream.xml
+  "$scap_file"
 sudo install -o "$(id -un)" -g "$(id -gn)" -m 600 \
   /tmp/openscap-results.xml evidence/raw/openscap-results.xml
 make openscap-evidence REPORT=evidence/raw/openscap-results.xml
 ```
 
-Choose `PROFILE_ID` and the data stream from `oscap info`. Do not use a 22.04 data stream to assess Ubuntu 24.04. OpenSCAP's [user manual](https://static.open-scap.org/openscap-1.3/oscap_user_manual.html) documents XCCDF evaluation and `--results` output. This command is assessment only; do not add `--remediate`.
+For other operating systems, use that distribution's exact data stream and a profile listed by `oscap info`. OpenSCAP's [user manual](https://static.open-scap.org/openscap-1.3/oscap_user_manual.html) documents XCCDF evaluation and `--results` output. This command is assessment only; do not add `--remediate`.
