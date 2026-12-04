@@ -41,6 +41,8 @@ The existing five-job `Security CI` is separate; use its actual successful run I
 
 ## 4. Endpoint assessment and OpenSCAP
 
+For detailed install, enrollment, export, and scan steps, see [Wazuh endpoint and SCA evidence](agent-sca-evidence.md) and [OpenSCAP result evidence](openscap-evidence.md).
+
 Follow [endpoint-guide.md](endpoint-guide.md) to enroll an authorized native agent. In the Wazuh dashboard API console, use read-only queries (substitute the actual non-manager agent ID):
 
 ```text
