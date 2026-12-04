@@ -1,5 +1,7 @@
 # Scoped Linux security baseline
 
+For producing an actual XCCDF result accepted by `make openscap-evidence`, see [OpenSCAP result evidence](openscap-evidence.md).
+
 The Ansible role is deliberately conservative. `make ansible-stage` executes the role twice on a disposable local `/tmp/soc-baseline-*` tree and checks the second recap has zero changes. This proves staging idempotence, not a full CIS-hardened host. No host packages, services, firewalls or SSH settings are changed by staging.
 
 ## Authorized VM mode

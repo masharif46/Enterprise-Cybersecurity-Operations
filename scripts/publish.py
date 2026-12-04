@@ -11,6 +11,12 @@ FIELDS={
  'suricata':('scope','expected_alerts','observed_alerts'),
  'yara':('scope','positive_matched','negative_matched'),
  'ci':('scope','run_id','commit','url','jobs'),
+ 'dashboard':('scope','http_status','tls_verified','elapsed_seconds'),
+ 'agent':('scope','active','version'),
+ 'sca':('scope','policies'),
+ 'openscap':('scope','profile_id','total_rule_results','outcomes'),
+ 'incident-review':('scope','run_id','positive_controls','negative_controls','correlation_verified','classification','analyst_disposition'),
+ 'aws-posture':('scope','checks'),
 }
 def main():
     p=argparse.ArgumentParser();p.add_argument('report',type=Path);a=p.parse_args()

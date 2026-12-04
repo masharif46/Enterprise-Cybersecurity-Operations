@@ -17,3 +17,7 @@ git diff --cached
 Review binary screenshots separately. Do not stage `.lab`, `.venv`, Terraform state, native agent configuration or `evidence/raw`. Commit and push to a review branch, verify CI, then merge.
 
 Suggested evidence: rule-test summary, replay summary, indexer summary, native FIM summary, Ansible staging/VM summary, Suricata and YARA summary, CI summary, actual screenshot and incident exercise report. For native endpoint vulnerability and SCA, include profile/feed versions and aggregate before/after counts only after verification.
+
+## V2
+
+See [next-version.md](next-version.md) for dashboard HTTPS, endpoint/SCA/OpenSCAP export, synthetic correlation and manual screenshot instructions. Run `make evidence-summary` after review-gated publication. The index is generated from existing published summaries and does not certify their provenance.

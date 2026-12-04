@@ -1,5 +1,7 @@
 # Optional native Linux endpoint monitoring
 
+For complete installation, enrollment, and API export instructions used by the evidence parsers, see [Wazuh endpoint and SCA evidence](agent-sca-evidence.md).
+
 The core manager tests work without an agent. To demonstrate real Linux endpoint monitoring, install an official Wazuh agent on the SAME disposable VM hosting Docker (not a production machine). Agent connections use loopback 1514/1515. The dashboard itself is available via local HTTPS only. Do not use the manager container as a proxy for host endpoint monitoring.
 
 1. Consult the version-matched [official agent install guide](https://documentation.wazuh.com/current/installation-guide/wazuh-agent/wazuh-agent-package-linux.html). Add the official signed package repository using its documented keyring and signature verification. Select an agent version no newer than the manager (`wazuh/version.txt`). Do not pipe installation scripts directly into a privileged shell.

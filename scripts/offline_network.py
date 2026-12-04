@@ -1,5 +1,5 @@
 """Generate a harmless offline PCAP (documentation-only IPs); never sends network packets."""
-import argparse,json,struct,subprocess,tempfile
+import argparse,json,shutil,struct,subprocess,tempfile
 from pathlib import Path
 from common import ROOT,report
 
@@ -23,9 +23,14 @@ def pcap(path):
             frame=packet(p);f.write(struct.pack('<IIII',1700000000+i,0,len(frame),len(frame)));f.write(frame)
 
 def main():
+    if not shutil.which('suricata'):
+        raise SystemExit('Suricata is not installed. On Debian/Ubuntu install it with: sudo apt-get install -y suricata')
     with tempfile.TemporaryDirectory() as t:
         d=Path(t); sample=d/'fixture.pcap';pcap(sample)
-        subprocess.run(['suricata','-c','/etc/suricata/suricata.yaml','-S',str(ROOT/'network-security/suricata/portfolio.rules'),'-r',str(sample),'-l',str(d),'--runmode','single','-k','none'],check=True,timeout=120)
+        config=Path('/etc/suricata/suricata.yaml')
+        if not config.is_file():
+            raise SystemExit(f'Suricata configuration not found: {config}. Install the distro package or pass the correct lab configuration.')
+        subprocess.run(['suricata','-c',str(config),'-S',str(ROOT/'network-security/suricata/portfolio.rules'),'-r',str(sample),'-l',str(d),'--runmode','single','-k','none','--set','unix-command.enabled=no'],check=True,timeout=120)
         events=[json.loads(l) for l in (d/'eve.json').read_text().splitlines() if l.strip()]
         hits=[e for e in events if e.get('event_type')=='alert' and e.get('alert',{}).get('signature_id')==1000001]
         ok=len(hits)==1

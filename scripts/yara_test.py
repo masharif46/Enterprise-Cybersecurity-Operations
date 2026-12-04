@@ -1,7 +1,9 @@
-import subprocess
+import shutil,subprocess
 from common import ROOT,report
 
 def main():
+    if not shutil.which('yara'):
+        raise SystemExit('YARA CLI is not installed. On Debian/Ubuntu install it with: sudo apt-get install -y yara')
     d=ROOT/'detection/yara'; rules=d/'portfolio_canary.yar'
     matches=[]
     for file in ('canary.txt','benign.txt'):
