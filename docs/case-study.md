@@ -40,3 +40,7 @@ Single-node instead of production HA; private loopback rather than public exposu
 [Execution status](test-results.md) · [Reviewed evidence](../evidence/published/) · [Detection catalog](detection-catalog.md) · [GitHub Actions](https://github.com/masharif46/Enterprise-Cybersecurity-Operations/actions)
 
 Add actual passing report links and screenshots after executing and reviewing them. Keep this case study distinct from the companion DevOps reliability case study.
+
+## Version 2 evidence
+
+See the [generated published evidence index](published-evidence.md). A valid SCA or OpenSCAP export can contain failing controls; manual triage and remediation must be documented separately. The live Wazuh workflow and the offline Security CI are separate scopes.

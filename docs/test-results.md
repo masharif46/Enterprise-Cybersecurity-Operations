@@ -22,3 +22,16 @@ This repository is delivered without live environment results. Fill in the statu
 | Dashboard screenshots and evidence publication | Pending review | |
 
 Do not copy metrics from the companion DevOps project into this cybersecurity project.
+
+## Version 2 additions
+
+| Check | Status |
+| --- | --- |
+| Dashboard CA/hostname-verified HTTPS | Pending live lab |
+| Manual live Wazuh workflow | Pending actual run |
+| Endpoint active export | Pending live agent |
+| SCA/OpenSCAP result extraction | Pending actual scan |
+| Synthetic incident correlation | Pending matching live reports |
+| Published evidence index | Generated; no live results supplied |
+
+See [published evidence](published-evidence.md) and [v2 guide](next-version.md).
