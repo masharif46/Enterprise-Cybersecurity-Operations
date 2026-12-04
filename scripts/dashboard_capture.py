@@ -4,7 +4,7 @@ No desktop, remote browser, TLS bypass, or persistent browser session required.
 import argparse, hashlib, json, os, re, shutil, subprocess, tempfile, time, uuid
 from pathlib import Path
 from urllib.parse import urlsplit
-from common import LAB, STACK, RAW, VERSION, report, require_lab
+from common import LAB, STACK, RAW, VERSION, report, require_lab, private_raw
 from lab import verify_local_docker, verify_bindings
 
 HOST = 'wazuh.dashboard'
@@ -156,6 +156,7 @@ def main():
     if not 15<=a.timeout<=240 or len(set(a.views))!=len(a.views):p.error('Timeout 15-240 seconds; no duplicate views')
     if os.geteuid()==0: raise SystemExit('Run as a non-root lab user with Docker access. Do not run the browser as root.')
     os.umask(0o077)
+    private_raw()
     out=RAW/('dashboard-capture-'+uuid.uuid4().hex);out.mkdir(parents=True,mode=0o700)
     stage='local lab validation'; start=time.monotonic(); captures=[]; failed=list(a.views); tls=False; auth=False
     try:

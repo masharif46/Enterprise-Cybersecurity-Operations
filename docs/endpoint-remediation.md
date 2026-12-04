@@ -29,4 +29,6 @@ The full post-change USG audit was started but stopped after nearly five minutes
 
 ## Dashboard browser check
 
-The computer-use browser host reported no available apps or browsers, including on an attempt to open a fresh in-app browser. Dashboard login and real screenshots therefore remain unverified. The existing CA/hostname-verified HTTPS check is not a login test.
+The computer-use browser host reported no available apps or browsers, including on an attempt to open a fresh in-app browser. Dashboard login and real screenshots were therefore unverified at that stage. The existing CA/hostname-verified HTTPS check is not a login test.
+
+**Later update (2026-12-04):** Headless browser access resolved this blocker. The [core dashboard capture](../evidence/published/dashboard-browser-summary.json) and [supplemental capture](../evidence/published/dashboard-security-views-summary.json) record authenticated rendering over verified HTTPS. Six reviewed images are retained in the [README gallery](../README.md#live-wazuh-dashboard). This does not change the outstanding full-profile audit or endpoint findings.

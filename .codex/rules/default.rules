@@ -1,0 +1,217 @@
+# Codex command rules use Starlark syntax.
+# The strictest matching decision wins: forbidden > prompt > allow.
+
+# -----------------------------------------------------------------------------
+# Allowed command prefixes
+# -----------------------------------------------------------------------------
+
+prefix_rule(
+    pattern = ["npm", "run"],
+    decision = "allow",
+    justification = "Allow project npm scripts without an approval prompt.",
+    match = [
+        "npm run dev",
+        "npm run build",
+        "npm run test",
+    ],
+)
+
+prefix_rule(
+      pattern = ["git", ["add", "commit", "push"]],
+      decision = "allow",
+      justification = "Allow Codex to stage, commit, and push requested repository changes.",
+      match = [
+          "git add -A",
+          "git commit -m \"Fix PHPStan errors\"",
+          "git push origin main",
+      ],
+  )
+
+
+
+prefix_rule(
+    pattern = ["git", "branch", "--show-current"],
+    decision = "allow",
+    justification = "Allow reading the currently checked-out Git branch.",
+    match = [
+        "git branch --show-current",
+    ],
+    not_match = [
+        "git branch",
+        "git branch -D main",
+    ],
+)
+
+prefix_rule(
+    pattern = ["gh", "--version"],
+    decision = "allow",
+    justification = "Allow checking the installed GitHub CLI version.",
+    match = [
+        "gh --version",
+    ],
+    not_match = [
+        "gh auth login",
+        "gh repo delete owner/repository",
+    ],
+)
+
+	
+prefix_rule(
+    pattern = ["git", ["status", "diff"]],
+    decision = "allow",
+    justification = "Allow read-only Git inspection commands.",
+    match = [
+        "git status",
+        "git status --short",
+        "git diff",
+        "git diff --stat",
+    ],
+    not_match = [
+        "git add .",
+        "git commit -m test",
+        "git push origin main",
+    ],
+)
+
+prefix_rule(
+    pattern = ["sudo", "apt", ["update", "install"]],
+    decision = "allow",
+    justification = "Allow the explicitly approved apt update/install commands.",
+    match = [
+        "sudo apt update",
+        "sudo apt install bubblewrap",
+    ],
+    not_match = [
+        "sudo apt remove php8.4-fpm",
+        "sudo apt purge nginx",
+    ],
+)
+
+prefix_rule(
+    pattern = ["sudo", "systemctl"],
+    decision = "allow",
+    justification = "Allow explicitly requested service-management commands.",
+    match = [
+        "sudo systemctl status nginx",
+        "sudo systemctl restart nginx php8.4-fpm.service",
+    ],
+)
+
+# -----------------------------------------------------------------------------
+# Forbidden destructive command prefixes
+# -----------------------------------------------------------------------------
+
+# Block grouped recursive/force flags: rm -rf and rm -fr.
+prefix_rule(
+    pattern = [["rm", "/bin/rm", "/usr/bin/rm"], ["-rf", "-fr"]],
+    decision = "forbidden",
+    justification = "Recursive forced deletion is forbidden. Remove specific files safely instead.",
+    match = [
+        "rm -rf build",
+        "rm -fr node_modules",
+        "/bin/rm -rf /tmp/example",
+    ],
+)
+
+# Block split recursive/force flags: rm -r -f and rm -f -r.
+prefix_rule(
+    pattern = [["rm", "/bin/rm", "/usr/bin/rm"], ["-r", "--recursive"], ["-f", "--force"]],
+    decision = "forbidden",
+    justification = "Recursive forced deletion is forbidden. Remove specific files safely instead.",
+    match = [
+        "rm -r -f build",
+        "rm --recursive --force node_modules",
+    ],
+)
+
+prefix_rule(
+    pattern = [["rm", "/bin/rm", "/usr/bin/rm"], ["-f", "--force"], ["-r", "--recursive"]],
+    decision = "forbidden",
+    justification = "Recursive forced deletion is forbidden. Remove specific files safely instead.",
+    match = [
+        "rm -f -r build",
+        "rm --force --recursive node_modules",
+    ],
+)
+
+# Apply the same recursive deletion blocks when invoked through sudo.
+prefix_rule(
+    pattern = ["sudo", ["rm", "/bin/rm", "/usr/bin/rm"], ["-rf", "-fr"]],
+    decision = "forbidden",
+    justification = "Privileged recursive forced deletion is forbidden.",
+    match = [
+        "sudo rm -rf /var/tmp/example",
+        "sudo /bin/rm -fr /opt/example",
+    ],
+)
+
+prefix_rule(
+    pattern = ["sudo", ["rm", "/bin/rm", "/usr/bin/rm"], ["-r", "--recursive"], ["-f", "--force"]],
+    decision = "forbidden",
+    justification = "Privileged recursive forced deletion is forbidden.",
+    match = [
+        "sudo rm -r -f /var/tmp/example",
+        "sudo rm --recursive --force /opt/example",
+    ],
+)
+
+prefix_rule(
+    pattern = ["sudo", ["rm", "/bin/rm", "/usr/bin/rm"], ["-f", "--force"], ["-r", "--recursive"]],
+    decision = "forbidden",
+    justification = "Privileged recursive forced deletion is forbidden.",
+    match = [
+        "sudo rm -f -r /var/tmp/example",
+        "sudo rm --force --recursive /opt/example",
+    ],
+)
+
+# Block account changes, raw-disk/filesystem operations, mounting, and root shells.
+prefix_rule(
+    pattern = [
+        "sudo",
+        [
+            "userdel", "/usr/sbin/userdel",
+            "usermod", "/usr/sbin/usermod",
+            "passwd", "/usr/bin/passwd",
+            "dd", "/bin/dd", "/usr/bin/dd",
+            "mkfs", "/usr/sbin/mkfs",
+            "mkfs.ext2", "mkfs.ext3", "mkfs.ext4", "mkfs.xfs", "mkfs.btrfs", "mkfs.vfat",
+            "fdisk", "/usr/sbin/fdisk",
+            "parted", "/usr/sbin/parted",
+            "mount", "/bin/mount", "/usr/bin/mount",
+            "umount", "/bin/umount", "/usr/bin/umount",
+            "bash", "/bin/bash", "/usr/bin/bash",
+            "sh", "/bin/sh", "/usr/bin/sh",
+            "su", "/bin/su", "/usr/bin/su"
+        ],
+    ],
+    decision = "forbidden",
+    justification = "This privileged command class is forbidden by repository policy.",
+    match = [
+        "sudo userdel demo",
+        "sudo usermod -aG sudo demo",
+        "sudo passwd root",
+        "sudo dd if=/dev/zero of=/dev/sda",
+        "sudo mkfs.ext4 /dev/sdb1",
+        "sudo fdisk /dev/sda",
+        "sudo parted /dev/sda",
+        "sudo mount /dev/sdb1 /mnt",
+        "sudo umount /mnt",
+        "sudo bash",
+        "sudo sh",
+        "sudo su",
+    ],
+)
+
+# Also block sudo's direct interactive root-shell options.
+prefix_rule(
+    pattern = ["sudo", ["-i", "--login", "-s", "--shell"]],
+    decision = "forbidden",
+    justification = "Interactive root shells are forbidden. Run only the specific approved command.",
+    match = [
+        "sudo -i",
+        "sudo --login",
+        "sudo -s",
+        "sudo --shell",
+    ],
+)

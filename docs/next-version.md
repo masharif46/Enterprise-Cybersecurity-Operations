@@ -1,5 +1,7 @@
 # Version 2 — live validation and portfolio evidence
 
+> Historical v2 upgrade notes. The current release includes successful headless dashboard captures; see [v3 completion](v3-completion.md) and [browser capture](browser-capture.md).
+
 This update starts from the repository snapshot uploaded by the owner (commit `dec64f67ed1c393da3cd57a1f9480b428f4fef02`). The five changed files in that snapshot are retained: Security CI workflow, both requirements files, `scripts/common.py`, and the manager readiness logic in `scripts/lab.py`. No existing lab data or reports are included in that snapshot. Do not replace an existing `.lab` or reset volumes during this upgrade.
 
 ## 1. Upgrade the working tree
@@ -67,7 +69,7 @@ A passing import means the report was parsed, NOT that the host passed security 
 
 ## 5. Capture actual Wazuh dashboard screenshots
 
-Use the dashboard with the lab CA trusted (see deployment guide). Filter security events by the actual `data.run_id` from the passing replay. Inspect the three positive synthetic event IDs and expected rules, and verify the benign control did not alert in the observation window. Capture the actual filtered panel, native FIM and endpoint SCA/vulnerability panels as available. Avoid sensitive information and unrelated alerts. Save manually reviewed PNG files in `evidence/published/`. No screenshot automation is included: UI selectors and authentication vary and manual review is required. A locally generated architecture diagram is not a dashboard screenshot.
+Use the dashboard with the lab CA trusted (see deployment guide). Filter security events by the actual `data.run_id` from the passing replay. Inspect the three positive synthetic event IDs and expected rules, and verify the benign control did not alert in the observation window. Capture the actual filtered panel, native FIM and endpoint SCA/vulnerability panels as available. Avoid sensitive information and unrelated alerts. Save manually reviewed PNG files in `evidence/published/`. Screenshot automation was not included in v2; the later [headless capture guide](browser-capture.md) supports authenticated rendering. Manual review remains required. A locally generated architecture diagram is not a dashboard screenshot.
 
 ## 6. Publish measured results
 

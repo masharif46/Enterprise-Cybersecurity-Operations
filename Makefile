@@ -71,7 +71,7 @@ browser-install:
 browser-capture:
 	$(PYTHON) scripts/dashboard_capture.py --views $(or $(VIEWS),overview) $(if $(filter YES,$(SYSTEM_CHROMIUM)),--system-chromium,)
 publish-screenshots:
-	$(PYTHON) scripts/publish_screenshots.py "$(REPORT)"
+	$(PYTHON) scripts/publish_screenshots.py "$(REPORT)" --slot $(or $(SCREENSHOT_SLOT),core)
 full-audit-evidence:
 	$(PYTHON) scripts/audit_compare.py "$(REPORT)" --historical-baseline
 full-audit-compare:

@@ -48,7 +48,7 @@ def validate_capture(doc, raw):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('report',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('report',type=Path);p.add_argument('--slot', choices=('core','supplemental'), default='core');a=p.parse_args()
     if os.environ.get('CONFIRM_SCREENSHOT_REVIEW')!='YES':raise SystemExit('Manually inspect every image for private data, then set CONFIRM_SCREENSHOT_REVIEW=YES. Do not publish if unsure.')
     src=a.report.resolve()
     if src.parent!=RAW.resolve() or not src.is_file():raise SystemExit('Select exact manifest under evidence/raw.')
@@ -57,6 +57,7 @@ def main():
     for _,f,_ in files:shutil.copyfile(f,dest/f.name)
     summary={k:d[k] for k in ('schema','kind','recorded_at_utc','status','scope','tls_verified','authenticated','wazuh_version','views','elapsed_seconds')}
     summary['screenshots']=[{'view':v,'file':str((dest/f.name).relative_to(ROOT/'evidence/published')),'sha256':h} for v,f,h in files]
-    (ROOT/'evidence/published/dashboard-browser-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    manifest = 'dashboard-browser-summary.json' if a.slot == 'core' else 'dashboard-security-views-summary.json'
+    (ROOT/'evidence/published'/manifest).write_text(json.dumps(summary,indent=2)+'\n')
     print(dest.relative_to(ROOT));print('Review git diff and images before commit.')
 if __name__=='__main__':main()

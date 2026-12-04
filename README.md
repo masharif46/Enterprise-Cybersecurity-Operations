@@ -15,7 +15,7 @@ I built a reproducible security operations lab to test the path from a Linux eve
 | Detection and alert indexing | Three synthetic events triggered the expected rules. A benign heartbeat stayed quiet. All four case outcomes matched across the Wazuh manager and indexer using the same run ID. | [Rule test](evidence/published/rule-test-summary.json) · [Replay](evidence/published/replay-summary.json) · [Indexer](evidence/published/indexer-summary.json) |
 | File integrity monitoring | Wazuh reported a file addition in the manager’s monitored test directory under rule 554. | [FIM report](evidence/published/fim-summary.json) |
 | Endpoint assessment | Enrolled a native Ubuntu agent, documented CIS findings, and verified 15 selected controls in a targeted OpenSCAP rescan. | [Agent report](evidence/published/agent-summary.json) · [Remediation notes](docs/endpoint-remediation.md) · [Targeted rescan](evidence/published/openscap-followup-summary.json) |
-| Automation and CI | The staged Ansible baseline reported zero changes on its second run. The recorded Security CI run passed all five jobs, including Trivy and Gitleaks scans. | [Ansible report](evidence/published/ansible-summary.json) · [Recorded CI run](evidence/published/ci-summary.json) |
+| Automation and CI | The staged Ansible baseline reported zero changes on its second run. The recorded Security CI run on commit `490408b` passed all five jobs, including Trivy and Gitleaks scans. This is historical execution evidence; rerun CI for later commits. | [Ansible report](evidence/published/ansible-summary.json) · [Recorded CI run](evidence/published/ci-summary.json) |
 | Offline detection | Suricata produced the expected alert from a synthetic PCAP. YARA matched the harmless marker and left the benign fixture unmatched. | [Suricata report](evidence/published/suricata-summary.json) · [YARA report](evidence/published/yara-summary.json) |
 
 ## Live Wazuh dashboard
@@ -24,9 +24,11 @@ I built a reproducible security operations lab to test the path from a Linux eve
 
 ![Wazuh Threat Hunting dashboard showing alert totals, authentication activity, and alert trends](evidence/published/screenshots/dashboard-capture-1f90b08c44ab4834b66049f0a9c8e9a7/threat-hunting.png)
 
-Captured after signing in to the local Wazuh 4.14.11 lab over verified HTTPS. See the [original capture report](evidence/published/dashboard-browser-summary.json) and the [supplemental capture report](evidence/published/dashboard-security-views-summary.json).
+The six views in this section were captured after signing in to the local Wazuh 4.14.11 lab over verified HTTPS. See the [original capture report](evidence/published/dashboard-browser-summary.json) and the [supplemental capture report](evidence/published/dashboard-security-views-summary.json).
 
 ### Overview
+
+The overview capture records the API and index-pattern initialization checks, rather than a fully loaded monitoring overview.
 
 ![Wazuh overview showing API and index pattern checks](evidence/published/screenshots/dashboard-capture-1f90b08c44ab4834b66049f0a9c8e9a7/overview.png)
 
@@ -36,7 +38,7 @@ Captured after signing in to the local Wazuh 4.14.11 lab over verified HTTPS. Se
 
 ### Configuration Assessment
 
-The December 4 baseline for `soc-lab-endpoint` recorded 127 passed checks, 118 failed checks, and 34 that did not apply under the CIS Ubuntu 24.04 benchmark. Wazuh displayed a 51% score. [Reviewed SCA report](evidence/published/sca-summary.json)
+The December 4 post-remediation assessment for `soc-lab-endpoint` recorded 127 passed checks, 118 failed checks, and 34 that did not apply under the CIS Ubuntu 24.04 benchmark. Wazuh displayed a 51% score. [Reviewed SCA report](evidence/published/sca-summary.json)
 
 ![Wazuh Configuration Assessment dashboard showing the selected lab endpoint and its CIS benchmark results](evidence/published/screenshots/dashboard-capture-1f90b08c44ab4834b66049f0a9c8e9a7/configuration-assessment.png)
 
@@ -109,7 +111,7 @@ Run `CONFIRM_LAB=YES make lab-down` to stop the stack and retain volumes and cre
 | [Linux baseline](docs/security-baseline.md) · [Endpoint setup](docs/endpoint-guide.md) | Ansible staging, agent enrollment, and assessment collection |
 | [Triage runbook](incident-response/runbooks/triage.md) · [Vulnerability management](docs/vulnerability-management.md) | How to investigate detections and review findings |
 | [Evidence publishing](docs/evidence-workflow.md) · [V3 follow-up](docs/v3-completion.md) | How to reproduce and review results, including the remaining CIS audit |
-| [V2 upgrade notes](docs/next-version.md) · [V2 checklist](docs/test-results.md) | Historical milestones and results |
+| [V2 upgrade notes](docs/next-version.md) · [Execution checklist](docs/test-results.md) | Historical milestones and current evidence status |
 | [Enterprise DevOps Infrastructure](https://github.com/masharif46/Enterprise-DevOps-Infrastructure) | Companion infrastructure portfolio project |
 
 ## License

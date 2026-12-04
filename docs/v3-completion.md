@@ -1,16 +1,16 @@
 # Version 3 — close the remaining evidence gaps
 
-Base: the operator's Dec 4, 2026 repository ZIP. All 14 historical published JSON reports and the operator's incident/remediation documentation are retained. These are operator-provided results, not results rerun during packaging. See [v2 case study](case-study.md) and [v2 checklist](test-results.md).
+Base: the operator's December 4, 2026 repository. The 14 historical JSON reports and two later browser manifests are retained. These are operator-provided results, not runtime results rerun during cleanup. See the [case study](case-study.md) and [execution checklist](test-results.md).
 
 | Remaining task | V3 implementation | Actual status |
 | --- | --- | --- |
-| Authenticate and render Wazuh dashboard | [Headless Chromium](browser-capture.md) | Pending live execution |
-| Publish actual screenshots | Private capture + hash-checked, explicit review | Pending review and publication |
+| Authenticate and render Wazuh dashboard | [Headless Chromium](browser-capture.md) | Complete for recorded lab; both capture manifests passed |
+| Publish actual screenshots | Private capture + hash-checked, explicit review | Six retained PNGs verified against two manifests |
 | Full post-change CIS audit | Read-only audit guide + profile/scope validation | Pending maintenance and full audit |
 | Remaining SCA controls | Review residual risks and retest selected changes | 118 failures in uploaded latest assessment |
 | Reboot after approved remediation | Maintenance checklist | Pending; no reboot automated |
 | Optional AWS posture | Existing read-only S3 audit | Optional, not executed |
-| Fresh v3 CI | Existing five CI jobs + optional live browser step | Pending GitHub run |
+| Fresh CI for latest commit | Existing five CI jobs + optional live browser step | Refresh the recorded CI report after the new commit passes |
 
 ## 1. Upgrade without disrupting the current lab
 
@@ -66,6 +66,6 @@ Refresh actual agent/SCA exports with the existing [agent and SCA guide](agent-s
 
 ## 3. Final release
 
-Commit only reviewed evidence and documentation. Do not commit `.lab`, `.venv`, raw reports, browser session data, secrets or private screenshots. Run the new version's CI and optionally the live workflow. Refresh CI evidence with the actual run ID, not the historical successful run. See [published evidence](published-evidence.md) for current status. Add actual reviewed results to a v3 case study after execution. The v2 case study remains a historical snapshot.
+Commit only reviewed evidence and documentation. Do not commit `.lab`, `.venv`, raw reports, browser session data, secrets or private screenshots. Run the new version's CI and optionally the live workflow. Refresh CI evidence with the actual run ID, not the historical successful run. See [published evidence](published-evidence.md) for current status. The [case study](case-study.md) now includes the dated v3 browser follow-up while retaining the v2 results. Full post-change audit and residual findings remain open.
 
 Reference: [Ubuntu USG CIS auditing](https://documentation.ubuntu.com/security/compliance/usg/cis-audit/).

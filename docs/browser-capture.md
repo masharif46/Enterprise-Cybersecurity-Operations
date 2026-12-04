@@ -24,17 +24,17 @@ Playwright installs its browser and supporting libraries. The optional browser d
 CONFIRM_LAB=YES make browser-capture
 ```
 
-Default: overview. To attempt additional views once the overview works:
+Default: overview. To attempt additional views once the overview works (these six views are represented in the published gallery):
 
 ```bash
-CONFIRM_LAB=YES make browser-capture VIEWS="overview threat-hunting configuration-assessment file-integrity"
+CONFIRM_LAB=YES make browser-capture VIEWS="overview threat-hunting configuration-assessment file-integrity vulnerability-detection mitre-attack"
 ```
 
 The browser uses a temporary home/profile and NSS trust database with the generated lab CA. TLS errors are not ignored. The fixed hostname `wazuh.dashboard` is mapped to loopback within Chromium; the existing Docker binding check is mandatory. No global `/etc/hosts` or certificate-store edits are made. The generated admin password is read from `.lab/credentials.json` into memory; it is not displayed or passed as a command-line argument. No login image, session export, trace, video or raw page dump is recorded.
 
 The script requires a successful login response, a matching Wazuh `/api/setup` version response using the browser session, and visible application content. A version-specific UI change can require selector adjustment. A screenshot proves that a view rendered, not that all charts contain data, a specific incident is visible, or the endpoint is compliant. Extra views use visible navigation; if a requested view is missing the overall report fails. Retry just `overview` to isolate the issue. For alerts, validate the corresponding run ID in the existing indexer report; do not interpret an unfiltered screenshot as proof of that exact run.
 
-Outputs are private under `evidence/raw/dashboard-capture-<id>/` and a JSON manifest `evidence/raw/dashboard-browser-<timestamp>-<id>.json`. All files are ignored by Git. No screenshot is bundled in v3, and no screenshot is generated on a successful HTTPS probe alone.
+Outputs are private under `evidence/raw/dashboard-capture-<id>/` and a JSON manifest `evidence/raw/dashboard-browser-<timestamp>-<id>.json`. All files are ignored by Git. Six operator-published screenshots from later successful v3 captures are retained in this release; no screenshot is generated on a successful HTTPS probe alone.
 
 ## Troubleshooting
 
@@ -55,7 +55,7 @@ CONFIRM_SCREENSHOT_REVIEW=YES make publish-screenshots REPORT=evidence/raw/ACTUA
 make evidence-summary
 ```
 
-This copies the reviewed images into `evidence/published/screenshots/<capture-id>/` and writes `dashboard-browser-summary.json`. Review the new files before committing. The evidence index verifies the hashes of linked images; it will not mark screenshots complete if the images are missing. Do not use generic `make publish` on a browser manifest.
+This copies the reviewed images into `evidence/published/screenshots/<capture-id>/` and writes `dashboard-browser-summary.json`. For a separate supplemental capture, use `SCREENSHOT_SLOT=supplemental` with the same publication command to write `dashboard-security-views-summary.json`. Before replacing either manifest, archive the old reviewed evidence as needed and update the README image links to match the new manifest. Review the new files before committing. The evidence index verifies the hashes of linked images; it will not mark screenshots complete if the images are missing. Do not use generic `make publish` on a browser manifest.
 
 ## Manual GitHub workflow
 
