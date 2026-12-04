@@ -10,9 +10,15 @@ This repository is a runnable lab starter, not a claim of completed SOC operatio
 
 ![Proposed lab architecture](docs/architecture.svg)
 
+## Live Wazuh dashboard
+
+![Authenticated Wazuh overview showing successful API connection, version, and index pattern checks](evidence/published/screenshots/dashboard-capture-d5da190ff997402c8bd1aef7e85bca26/overview.png)
+
+Captured after signing in to the local Wazuh 4.14.11 lab over verified HTTPS. See the [capture report](evidence/published/dashboard-browser-summary.json) and [published evidence index](docs/published-evidence.md).
+
 ## Version 3 — headless browser and audit completion
 
-The uploaded v2 results are preserved: 14 reviewed aggregate reports, the incident exercise, and the targeted remediation evidence. The remaining gaps are authenticated dashboard rendering, actual screenshot capture/publication, a full post-remediation CIS audit, and residual endpoint findings. Start with [v3 completion guide](docs/v3-completion.md) and [headless browser capture](docs/browser-capture.md). The browser runs directly on the Linux lab host without a graphical desktop. No fabricated screenshots or new live results are included.
+The v2 evidence includes 14 reviewed aggregate reports, the incident exercise, and the targeted remediation results. V3 adds a published capture of the authenticated dashboard overview. The full post-remediation CIS audit and residual endpoint findings are still open. See the [v3 completion guide](docs/v3-completion.md) and [headless browser capture guide](docs/browser-capture.md).
 
 ## Version 2 — historical live validation and evidence
 
