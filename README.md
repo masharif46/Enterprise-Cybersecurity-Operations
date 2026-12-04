@@ -26,9 +26,6 @@ I built a reproducible security operations lab to test the path from a Linux eve
 
 Captured after signing in to the local Wazuh 4.14.11 lab over verified HTTPS. See the [original capture report](evidence/published/dashboard-browser-summary.json) and the [supplemental capture report](evidence/published/dashboard-security-views-summary.json).
 
-<details>
-<summary>View five more dashboard screenshots</summary>
-
 ### Overview
 
 ![Wazuh overview showing API and index pattern checks](evidence/published/screenshots/dashboard-capture-1f90b08c44ab4834b66049f0a9c8e9a7/overview.png)
@@ -52,8 +49,6 @@ Wazuh groups findings by severity and shows which findings are pending evaluatio
 ### MITRE ATT&CK
 
 ![Wazuh MITRE ATT&CK dashboard showing alert trends and breakdowns by tactic and technique](evidence/published/screenshots/dashboard-capture-c142093d1cda406e8a8d5fc079e7bdef/mitre-attack.png)
-
-</details>
 
 ## Architecture and scope
 
