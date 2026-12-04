@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "dashboard-browser",
+  "recorded_at_utc": "2026-12-04T18:51:18.495799+00:00",
+  "status": "pass",
+  "scope": "Authenticated local Wazuh dashboard rendering; screenshots private until reviewed; not proof of production health or compliance",
+  "tls_verified": true,
+  "authenticated": true,
+  "wazuh_version": "4.14.11",
+  "views": [
+    "vulnerability-detection",
+    "mitre-attack"
+  ],
+  "elapsed_seconds": 22.462,
+  "screenshots": [
+    {
+      "view": "vulnerability-detection",
+      "file": "screenshots/dashboard-capture-c142093d1cda406e8a8d5fc079e7bdef/vulnerability-detection.png",
+      "sha256": "26fdaa15d1326cab87e9db42cbc9e00e631fd32af9f34ae0c1e63be5c54f6506"
+    },
+    {
+      "view": "mitre-attack",
+      "file": "screenshots/dashboard-capture-c142093d1cda406e8a8d5fc079e7bdef/mitre-attack.png",
+      "sha256": "aa75c667c3cfa6f2ab4d9ae1e6448f8fa684ff3bd927a6384a439528508af0e1"
+    }
+  ]
+}

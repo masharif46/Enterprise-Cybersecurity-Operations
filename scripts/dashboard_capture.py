@@ -13,7 +13,9 @@ ORIGIN = f'https://{HOST}:{PORT}'
 VIEWS = {'overview': ('/app/wz-home', r'Overview|Endpoint security|Threat hunting'),
          'threat-hunting': (None, r'Threat Hunting'),
          'configuration-assessment': (None, r'Configuration Assessment'),
-         'file-integrity': (None, r'File Integrity Monitoring')}
+         'file-integrity': (None, r'File Integrity Monitoring'),
+         'vulnerability-detection': (None, r'Vulnerability Detection'),
+         'mitre-attack': (None, r'MITRE ATT&CK')}
 SCOPE = 'Authenticated local Wazuh dashboard rendering; screenshots private until reviewed; not proof of production health or compliance'
 
 

@@ -32,9 +32,21 @@ The December 4 baseline for `soc-lab-endpoint` recorded 127 passed checks, 118 f
 
 ![Configuration Assessment dashboard showing the lab endpoint’s CIS benchmark results](evidence/published/screenshots/dashboard-capture-1f90b08c44ab4834b66049f0a9c8e9a7/configuration-assessment.png)
 
+### Vulnerability Detection
+
+Wazuh groups detected findings by severity and shows which findings are pending evaluation. Endpoint inventory details are redacted in this capture.
+
+![Wazuh Vulnerability Detection showing severity totals and trends, with endpoint inventory details redacted](evidence/published/screenshots/dashboard-capture-c142093d1cda406e8a8d5fc079e7bdef/vulnerability-detection.png)
+
+### MITRE ATT&CK
+
+Wazuh groups alerts by ATT&CK tactic and technique and shows how those alerts change over time. Both new images are listed in the [supplemental capture report](evidence/published/dashboard-security-views-summary.json).
+
+![Wazuh MITRE ATT&CK dashboard showing alert trends and breakdowns by tactic and technique](evidence/published/screenshots/dashboard-capture-c142093d1cda406e8a8d5fc079e7bdef/mitre-attack.png)
+
 ## Version 3 — headless browser and audit completion
 
-The v2 evidence includes 14 reviewed aggregate reports, the incident exercise, and the targeted remediation results. V3 adds four authenticated dashboard captures. The full post-remediation CIS audit and residual endpoint findings are still open. See the [v3 completion guide](docs/v3-completion.md) and [headless browser capture guide](docs/browser-capture.md).
+The v2 evidence includes 14 reviewed aggregate reports, the incident exercise, and the targeted remediation results. V3 adds six authenticated dashboard captures. The full post-remediation CIS audit and residual endpoint findings are still open. See the [v3 completion guide](docs/v3-completion.md) and [headless browser capture guide](docs/browser-capture.md).
 
 ## Version 2 — historical live validation and evidence
 
