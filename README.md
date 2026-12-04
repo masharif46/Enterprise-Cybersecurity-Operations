@@ -16,21 +16,21 @@ Captured after signing in to the local Wazuh 4.14.11 lab over verified HTTPS. Se
 
 ### Overview
 
-![Wazuh overview showing successful API connection, version, and index pattern checks](evidence/published/screenshots/dashboard-capture-aed7f948d4e140bfbadbd6bfef8b73cc/overview.png)
+![Wazuh overview showing API and index pattern checks](evidence/published/screenshots/dashboard-capture-1f90b08c44ab4834b66049f0a9c8e9a7/overview.png)
 
 ### Threat Hunting
 
-![Threat Hunting dashboard with alert totals, authentication activity, and alert trends](evidence/published/screenshots/dashboard-capture-aed7f948d4e140bfbadbd6bfef8b73cc/threat-hunting.png)
+![Threat Hunting dashboard with alert totals, authentication activity, and alert trends](evidence/published/screenshots/dashboard-capture-1f90b08c44ab4834b66049f0a9c8e9a7/threat-hunting.png)
 
 ### File Integrity Monitoring
 
-![File Integrity Monitoring dashboard showing file creation and deletion alerts](evidence/published/screenshots/dashboard-capture-aed7f948d4e140bfbadbd6bfef8b73cc/file-integrity.png)
+![File Integrity Monitoring dashboard showing file creation and deletion alerts](evidence/published/screenshots/dashboard-capture-1f90b08c44ab4834b66049f0a9c8e9a7/file-integrity.png)
 
 ### Configuration Assessment
 
-This view shows the agent selection screen. Assessment results are in the [reviewed SCA report](evidence/published/sca-summary.json).
+The December 4 baseline for `soc-lab-endpoint` recorded 127 passed checks, 118 failed checks, and 34 that did not apply under the CIS Ubuntu 24.04 benchmark. Wazuh displayed a 51% score. See the [reviewed SCA report](evidence/published/sca-summary.json).
 
-![Configuration Assessment dashboard prompting for an agent selection](evidence/published/screenshots/dashboard-capture-aed7f948d4e140bfbadbd6bfef8b73cc/configuration-assessment.png)
+![Configuration Assessment dashboard showing the lab endpoint’s CIS benchmark results](evidence/published/screenshots/dashboard-capture-1f90b08c44ab4834b66049f0a9c8e9a7/configuration-assessment.png)
 
 ## Version 3 — headless browser and audit completion
 

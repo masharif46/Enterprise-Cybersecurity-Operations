@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "dashboard-browser",
-  "recorded_at_utc": "2026-12-04T18:10:48.420941+00:00",
+  "recorded_at_utc": "2026-12-04T18:31:37.566224+00:00",
   "status": "pass",
   "scope": "Authenticated local Wazuh dashboard rendering; screenshots private until reviewed; not proof of production health or compliance",
   "tls_verified": true,
@@ -10,30 +10,30 @@
   "views": [
     "overview",
     "threat-hunting",
-    "configuration-assessment",
-    "file-integrity"
+    "file-integrity",
+    "configuration-assessment"
   ],
-  "elapsed_seconds": 31.15,
+  "elapsed_seconds": 31.874,
   "screenshots": [
     {
       "view": "overview",
-      "file": "screenshots/dashboard-capture-aed7f948d4e140bfbadbd6bfef8b73cc/overview.png",
-      "sha256": "21e1b3ddfb9944dca32a8a3dba181cd117546aabc3d8ccb65b59bc79a3acb546"
+      "file": "screenshots/dashboard-capture-1f90b08c44ab4834b66049f0a9c8e9a7/overview.png",
+      "sha256": "29d70e774ddacb17c9f5a78d42588025ac40e992bfe886befc7d242cb11ef0a1"
     },
     {
       "view": "threat-hunting",
-      "file": "screenshots/dashboard-capture-aed7f948d4e140bfbadbd6bfef8b73cc/threat-hunting.png",
-      "sha256": "906073f8a4fa086d4803ddd33330df4f898eb50def45fb6e30201c5928610cee"
-    },
-    {
-      "view": "configuration-assessment",
-      "file": "screenshots/dashboard-capture-aed7f948d4e140bfbadbd6bfef8b73cc/configuration-assessment.png",
-      "sha256": "05cc7e8c20cdfea860a335a04ee6015cdeaec930d1ced85eb3da522572856b52"
+      "file": "screenshots/dashboard-capture-1f90b08c44ab4834b66049f0a9c8e9a7/threat-hunting.png",
+      "sha256": "568c128305b9610efd83b8f9bab5593005a577a8649e2c24d2a85b0ac7032270"
     },
     {
       "view": "file-integrity",
-      "file": "screenshots/dashboard-capture-aed7f948d4e140bfbadbd6bfef8b73cc/file-integrity.png",
-      "sha256": "d3067c7e2fa7d6224e77bac1b5bdc88aaf8fead1428453fbd9a42a029e27a94b"
+      "file": "screenshots/dashboard-capture-1f90b08c44ab4834b66049f0a9c8e9a7/file-integrity.png",
+      "sha256": "cd6db9c64d927399f1e229ddbf5ff14f60f8c0ea5b2e2a7d23c3400316aa7cdd"
+    },
+    {
+      "view": "configuration-assessment",
+      "file": "screenshots/dashboard-capture-1f90b08c44ab4834b66049f0a9c8e9a7/configuration-assessment.png",
+      "sha256": "102cc5a017f4db05a2e7d10f0f40321e486b824106112311523fa7440bd0ce39"
     }
   ]
 }
