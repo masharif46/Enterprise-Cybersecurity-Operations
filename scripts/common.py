@@ -16,8 +16,8 @@ def require_lab():
     if os.environ.get('CONFIRM_LAB') != 'YES':
         raise SystemExit('Set CONFIRM_LAB=YES only on your own disposable Linux lab VM.')
 
-def run(args, **kw):
-    return subprocess.run([str(x) for x in args], check=True, **kw)
+def run(args, *, check=True, **kw):
+    return subprocess.run([str(x) for x in args], check=check, **kw)
 
 def compose(*args, **kw):
     return run(['docker', 'compose', '--project-name', PROJECT, '--project-directory', STACK, '-f', STACK / 'docker-compose.yml', *args], **kw)

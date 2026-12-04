@@ -6,7 +6,10 @@ def wait_manager(timeout=300):
     deadline=time.monotonic()+timeout
     while time.monotonic()<deadline:
         try:
-            status=manager('/var/ossec/bin/wazuh-control','status',capture_output=True,text=True,timeout=20).stdout
+            # wazuh-control status exits nonzero when optional daemons are
+            # stopped (for example clusterd in a single-node lab). Read its
+            # per-daemon output and gate only on the services this lab needs.
+            status=manager('/var/ossec/bin/wazuh-control','status',capture_output=True,text=True,timeout=20,check=False).stdout
             if 'wazuh-analysisd is running' in status and 'wazuh-logcollector is running' in status: return
         except (subprocess.SubprocessError,OSError): pass
         time.sleep(5)
