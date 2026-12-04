@@ -87,10 +87,20 @@ def fim():
         except subprocess.CalledProcessError: pass
         if match: break
         time.sleep(3)
-    report('fim',{'status':'pass' if match else 'fail','scope':'native Wazuh FIM on a dedicated directory inside manager container','event':'added','rule_id':str(match['rule']['id']) if match else None,'observed_detection_seconds_upper_bound':round(time.monotonic()-start,3) if match else None})
+    inotify_error=False
+    if not match:
+        try:
+            diagnostic=manager('sh','-c',"grep -F '(6607): Unable to initialize inotify' /var/ossec/logs/ossec.log | tail -1",capture_output=True,text=True,timeout=10,check=False)
+            inotify_error=bool(diagnostic.stdout.strip())
+        except (subprocess.SubprocessError,OSError):
+            pass
+    report('fim',{'status':'pass' if match else 'fail','scope':'native Wazuh FIM on a dedicated directory inside manager container','event':'added','rule_id':str(match['rule']['id']) if match else None,'observed_detection_seconds_upper_bound':round(time.monotonic()-start,3) if match else None,'inotify_initialization_error':inotify_error})
     # Remove only the file created by this invocation; may generate a deletion alert.
     manager('rm','-f','--',path)
-    if not match: raise SystemExit('No FIM alert observed. Ensure initial syscheck scan completed, then retry.')
+    if not match:
+        if inotify_error:
+            raise SystemExit('No FIM alert observed: Wazuh could not initialize inotify (host instance limit reached). On the lab host run `sudo sysctl -w fs.inotify.max_user_instances=1024`, then restart the lab manager and retry.')
+        raise SystemExit('No FIM alert observed. Ensure initial syscheck scan completed, then retry.')
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('action',choices=['rule-test','replay','fim']); a=p.parse_args()

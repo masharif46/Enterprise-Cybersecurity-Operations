@@ -14,7 +14,7 @@
           - baseline_mode in ['stage', 'vm']
           - baseline_mode != 'stage' or stage_root is match('^/tmp/soc-baseline-[A-Za-z0-9._-]+$')
           - baseline_mode != 'vm' or lookup('env', 'CONFIRM_LAB') == 'YES'
-          - baseline_mode != 'vm' or ansible_os_family in ['Debian', 'RedHat']
+          - baseline_mode != 'vm' or ansible_facts['os_family'] in ['Debian', 'RedHat']
         fail_msg: "Use a disposable VM with explicit authorization, or a temporary staging directory."
   roles:
     - linux_hardening

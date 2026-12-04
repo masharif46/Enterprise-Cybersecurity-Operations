@@ -63,7 +63,11 @@ def openscap(path):
 def main():
     p=argparse.ArgumentParser(); p.add_argument('kind',choices=['sca','agent','openscap']);p.add_argument('source',type=Path);a=p.parse_args()
     path=a.source.resolve()
-    if RAW.resolve() not in path.parents or not path.is_file(): raise SystemExit('Store the private actual export under evidence/raw first.')
+    if RAW.resolve() not in path.parents:
+        raise SystemExit('Store the private actual export under evidence/raw first; this command validates a saved export and does not query Wazuh or OpenSCAP.')
+    if not path.is_file():
+        source={'agent':'an actual active non-manager agent API export','sca':'a completed SCA API export for an enrolled agent','openscap':'an actual XCCDF 1.2 TestResult XML export'}[a.kind]
+        raise SystemExit(f'Export file not found: {path}. Save {source} under evidence/raw, then rerun this command.')
     try:
         if a.kind=='openscap': data=openscap(path)
         else:

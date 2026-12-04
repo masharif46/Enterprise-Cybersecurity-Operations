@@ -4,7 +4,7 @@
 
 A fresh dedicated Linux VM: 4+ vCPU, 8+ GiB RAM, 50+ GB free disk, recent Docker Engine and Compose v2, Python 3.11+, Git, Make. Use more memory if also running Kubernetes. No cloud resources are created. The Wazuh version is pinned in `wazuh/version.txt` based on the official Docker guide. Review upstream advisories and version compatibility before changing it. Commands assume a rootful local Docker daemon, not Docker Desktop or a remote context. On Linux, run `docker context show` and confirm the context is the disposable VM; Docker Desktop and rootless installations are not validated here.
 
-1. Create a Python virtualenv; `python -m pip install -r requirements.txt`.
+1. Create a Python virtualenv; `python -m pip install -r requirements.txt`. For Ansible checks, also install `python -m pip install -r requirements-ansible.txt`; the requirements select an ansible-core release compatible with the active Python version.
 2. `make test validate`.
 3. Check `free -h`, `df -h`, `docker info` and `docker compose version`. Set `sudo sysctl -w vm.max_map_count=262144` only on the disposable VM. Record the prior value for restoration if keeping the VM.
 4. `CONFIRM_LAB=YES make prepare lab-up`. The scripts clone `wazuh/wazuh-docker` at the pinned tag, configure fresh indexer password hashes and API integration credentials, constrain all host port bindings, generate certificates, then start the stack and install a local rule file. This is a fresh deployment only, not a password-rotation procedure for existing volumes. The directory `.lab` is private and ignored by Git. Any other built-in API account should be rotated using the official Wazuh instructions before broader usage. The API is not exposed on the host.
@@ -17,7 +17,7 @@ If your lab is on a remote VM, establish an SSH tunnel from your workstation to 
 
 Run `make rule-test` first. It invokes the actual Wazuh `wazuh-logtest` engine for 3 alert rules and a level-0 benign control. `CONFIRM_LAB=YES make replay` appends four harmless labeled JSON events to the manager's own monitored file. The test requires exact expected alert IDs and no alert for the benign event during the grace window. Use the reported run ID in the dashboard filter `data.run_id` and inspect the three synthetic alerts. `make indexer-check REPORT=...` verifies the events in the indexer via TLS using the lab CA. The indexer test is a separate search snapshot; no production ingestion SLA is implied.
 
-Native FIM: after the initial syscheck scan finishes, run `CONFIRM_LAB=YES make fim`. It creates and removes one harmless file only in `/var/ossec/portfolio-fim` inside the manager container and searches for the built-in `added` event. Do not confuse the native FIM result with the synthetic `integrity_notice` rule. If no alert occurs, check the manager logs for syscheck startup and wait for the initial scan; rerun. A failed test is not silently marked successful.
+Native FIM: after the initial syscheck scan finishes, run `CONFIRM_LAB=YES make fim`. It creates and removes one harmless file only in `/var/ossec/portfolio-fim` inside the manager container and searches for the built-in `added` event. Do not confuse the native FIM result with the synthetic `integrity_notice` rule. Real-time FIM on Linux uses inotify. If the test reports an inotify initialization error, increase the disposable lab host's per-user instance limit with `sudo sysctl -w fs.inotify.max_user_instances=1024`, restart the manager with `docker compose -p portfolio-soc -f .lab/upstream/single-node/docker-compose.yml restart wazuh.manager`, then rerun the test. This is a runtime host setting; record the previous value if you plan to restore it. A failed test is not silently marked successful.
 
 ## Troubleshooting
 
@@ -29,6 +29,7 @@ Native FIM: after the initial syscheck scan finishes, run `CONFIRM_LAB=YES make 
 | Login fails | Ensure initial indexer state is fresh and generated password hashes were applied; consult official password/securityadmin procedure. Do not reset volumes just to fix an unknown error. |
 | Rule mismatch | Inspect `make rule-test` output, manager rules and analysisd status. |
 | No replay alerts | Verify manager logcollector is running, test file permissions, rule load, wait after manager restart. |
+| No FIM alerts with inotify error | Increase `fs.inotify.max_user_instances` on the disposable lab host, restart the manager and rerun `make fim`. |
 | Indexer search fails | Check Filebeat/indexer logs and the dashboard, local CA path, time range; no TLS verification bypass in the checker. |
 | Port in use | Stop the conflicting local service or deliberately change the private mapping, keeping loopback. |
 

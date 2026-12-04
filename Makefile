@@ -24,7 +24,7 @@ replay:
 fim:
 	$(PYTHON) scripts/detection.py fim
 indexer-check:
-	@test -n "$(REPORT)" || (echo 'Set REPORT to a passing replay JSON'; exit 2)
+	@test -n "$(REPORT)" || (echo 'Set REPORT to the exact passing replay report path printed by make replay'; exit 2)
 	$(PYTHON) scripts/indexer_check.py "$(REPORT)"
 ansible-stage:
 	$(PYTHON) scripts/ansible_check.py
