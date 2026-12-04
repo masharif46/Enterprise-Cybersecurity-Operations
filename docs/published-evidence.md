@@ -9,7 +9,7 @@ Generated from reviewed summaries. Missing or invalid reports remain pending. A 
 | Indexed synthetic alerts | Reviewed report present | 4/4 controls passed | [indexer-summary.json](../evidence/published/indexer-summary.json) |
 | Manager native FIM | Reviewed report present | Native file-added event observed | [fim-summary.json](../evidence/published/fim-summary.json) |
 | Dashboard HTTPS check | Reviewed report present | CA and hostname verified (no login assertion) | [dashboard-summary.json](../evidence/published/dashboard-summary.json) |
-| Authenticated dashboard screenshots | Pending / no valid published report | - | - |
+| Authenticated dashboard screenshots | Reviewed report present | 4 reviewed screenshot view(s); authenticated UI | [dashboard-browser-summary.json](../evidence/published/dashboard-browser-summary.json) |
 | Ansible execution and idempotence | Reviewed report present | stage mode: second-run changes 0 | [ansible-summary.json](../evidence/published/ansible-summary.json) |
 | Suricata offline detection | Reviewed report present | See report for scope and results | [suricata-summary.json](../evidence/published/suricata-summary.json) |
 | YARA marker detection | Reviewed report present | See report for scope and results | [yara-summary.json](../evidence/published/yara-summary.json) |

@@ -12,13 +12,29 @@ This repository is a runnable lab starter, not a claim of completed SOC operatio
 
 ## Live Wazuh dashboard
 
-![Authenticated Wazuh overview showing successful API connection, version, and index pattern checks](evidence/published/screenshots/dashboard-capture-d5da190ff997402c8bd1aef7e85bca26/overview.png)
-
 Captured after signing in to the local Wazuh 4.14.11 lab over verified HTTPS. See the [capture report](evidence/published/dashboard-browser-summary.json) and [published evidence index](docs/published-evidence.md).
+
+### Overview
+
+![Wazuh overview showing successful API connection, version, and index pattern checks](evidence/published/screenshots/dashboard-capture-aed7f948d4e140bfbadbd6bfef8b73cc/overview.png)
+
+### Threat Hunting
+
+![Threat Hunting dashboard with alert totals, authentication activity, and alert trends](evidence/published/screenshots/dashboard-capture-aed7f948d4e140bfbadbd6bfef8b73cc/threat-hunting.png)
+
+### File Integrity Monitoring
+
+![File Integrity Monitoring dashboard showing file creation and deletion alerts](evidence/published/screenshots/dashboard-capture-aed7f948d4e140bfbadbd6bfef8b73cc/file-integrity.png)
+
+### Configuration Assessment
+
+This view shows the agent selection screen. Assessment results are in the [reviewed SCA report](evidence/published/sca-summary.json).
+
+![Configuration Assessment dashboard prompting for an agent selection](evidence/published/screenshots/dashboard-capture-aed7f948d4e140bfbadbd6bfef8b73cc/configuration-assessment.png)
 
 ## Version 3 — headless browser and audit completion
 
-The v2 evidence includes 14 reviewed aggregate reports, the incident exercise, and the targeted remediation results. V3 adds a published capture of the authenticated dashboard overview. The full post-remediation CIS audit and residual endpoint findings are still open. See the [v3 completion guide](docs/v3-completion.md) and [headless browser capture guide](docs/browser-capture.md).
+The v2 evidence includes 14 reviewed aggregate reports, the incident exercise, and the targeted remediation results. V3 adds four authenticated dashboard captures. The full post-remediation CIS audit and residual endpoint findings are still open. See the [v3 completion guide](docs/v3-completion.md) and [headless browser capture guide](docs/browser-capture.md).
 
 ## Version 2 — historical live validation and evidence
 
