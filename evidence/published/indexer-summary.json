@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "indexer",
+  "recorded_at_utc": "2026-12-04T10:09:58.753300+00:00",
+  "status": "pass",
+  "scope": "indexer search for synthetic replay",
+  "run_id": "d3dcd0d0fcf844d3a012276002747437",
+  "cases": [
+    {
+      "name": "auth-failure",
+      "expected_rule": 100101,
+      "observed_rules": [
+        "100101"
+      ],
+      "passed": true
+    },
+    {
+      "name": "policy-violation",
+      "expected_rule": 100102,
+      "observed_rules": [
+        "100102"
+      ],
+      "passed": true
+    },
+    {
+      "name": "integrity-notice",
+      "expected_rule": 100103,
+      "observed_rules": [
+        "100103"
+      ],
+      "passed": true
+    },
+    {
+      "name": "benign-heartbeat",
+      "expected_rule": null,
+      "observed_rules": [],
+      "passed": true
+    }
+  ],
+  "observation_seconds": 0.262
+}

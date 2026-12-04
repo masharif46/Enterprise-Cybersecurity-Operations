@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "kind": "yara",
+  "recorded_at_utc": "2026-12-04T09:48:29.894884+00:00",
+  "status": "pass",
+  "scope": "harmless marker and benign control; not malware detection",
+  "positive_matched": true,
+  "negative_matched": false
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "openscap",
+  "recorded_at_utc": "2026-12-04T09:44:03.972378+00:00",
+  "status": "pass",
+  "scope": "Operator-provided actual export; pass means validated evidence extraction, NOT a clean or compliant endpoint",
+  "profile_id": "xccdf_org.ssgproject.content_profile_cis_level1_server",
+  "total_rule_results": 642,
+  "outcomes": {
+    "fail": 127,
+    "notapplicable": 61,
+    "notselected": 235,
+    "pass": 219
+  }
+}

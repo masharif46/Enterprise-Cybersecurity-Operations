@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "rule-test",
+  "recorded_at_utc": "2026-12-04T09:46:42.159036+00:00",
+  "status": "pass",
+  "scope": "wazuh-logtest synthetic rule matching",
+  "cases": [
+    {
+      "name": "auth-failure",
+      "expected_rule": 100101,
+      "level": 7,
+      "passed": true
+    },
+    {
+      "name": "policy-violation",
+      "expected_rule": 100102,
+      "level": 8,
+      "passed": true
+    },
+    {
+      "name": "integrity-notice",
+      "expected_rule": 100103,
+      "level": 7,
+      "passed": true
+    },
+    {
+      "name": "benign-heartbeat",
+      "expected_rule": 100100,
+      "level": 0,
+      "passed": true
+    }
+  ]
+}

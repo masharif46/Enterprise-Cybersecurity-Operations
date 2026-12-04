@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "kind": "fim",
+  "recorded_at_utc": "2026-12-04T09:47:41.022111+00:00",
+  "status": "pass",
+  "scope": "native Wazuh FIM on a dedicated directory inside manager container",
+  "event": "added",
+  "rule_id": "554",
+  "observed_detection_seconds_upper_bound": 3.588
+}

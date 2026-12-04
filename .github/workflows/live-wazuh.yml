@@ -1,0 +1,76 @@
+name: Live Wazuh lab (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type RUN-LAB to authorize a temporary isolated GitHub-hosted lab'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  live:
+    if: inputs.confirm == 'RUN-LAB'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check runner resources
+        run: |
+          docker info >/dev/null
+          docker compose version
+          free -h
+          df -h . /var/lib/docker
+          test "$(awk '/MemTotal:/{print $2}' /proc/meminfo)" -ge 7500000
+          test "$(df -Pk /var/lib/docker | awk 'END{print $4}')" -ge 12582912
+      - run: python -m pip install -r requirements.txt
+      - name: Start private temporary lab
+        env:
+          CONFIRM_LAB: 'YES'
+        run: |
+          sudo sysctl -w vm.max_map_count=262144
+          make prepare lab-up
+      - name: Validate rule engine
+        run: make rule-test
+      - name: Verify dashboard HTTPS
+        run: make dashboard-check
+      - name: Synthetic replay and indexed alerts
+        env:
+          CONFIRM_LAB: 'YES'
+        run: |
+          make replay
+          replay=$(find evidence/raw -maxdepth 1 -name 'replay-*.json' | sort | tail -1)
+          test -n "$replay"
+          make indexer-check REPORT="$replay"
+          indexer=$(find evidence/raw -maxdepth 1 -name 'indexer-*.json' | sort | tail -1)
+          test -n "$indexer"
+          make incident-review REPLAY="$replay" INDEXER="$indexer"
+      - name: Native manager FIM
+        env:
+          CONFIRM_LAB: 'YES'
+        run: make fim
+      - name: Upload aggregate reports only
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: live-wazuh-evidence
+          path: |
+            evidence/raw/rule-test-*.json
+            evidence/raw/dashboard-*.json
+            evidence/raw/replay-*.json
+            evidence/raw/indexer-*.json
+            evidence/raw/incident-review-*.json
+            evidence/raw/fim-*.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Stop disposable lab
+        if: always()
+        env:
+          CONFIRM_LAB: 'YES'
+        run: |
+          if test -f .lab/prepared.json; then make lab-down; fi

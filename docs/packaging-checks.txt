@@ -18,14 +18,29 @@ test_no_privileged (test_security_lab.Preparation.test_no_privileged) ... ok
 test_no_public_ports (test_security_lab.Preparation.test_no_public_ports) ... ok
 test_password_unique (test_security_lab.Preparation.test_password_unique) ... ok
 test_unknown_upstream (test_security_lab.Preparation.test_unknown_upstream) ... ok
+test_agent (test_v2_evidence.Assessment.test_agent) ... ok
+test_agent_disconnected (test_v2_evidence.Assessment.test_agent_disconnected) ... ok
+test_agent_manager (test_v2_evidence.Assessment.test_agent_manager) ... ok
+test_dashboard (test_v2_evidence.Assessment.test_dashboard) ... ok
+test_openscap (test_v2_evidence.Assessment.test_openscap) ... ok
+test_sca (test_v2_evidence.Assessment.test_sca) ... ok
+test_sca_counts (test_v2_evidence.Assessment.test_sca_counts) ... ok
+test_sca_empty (test_v2_evidence.Assessment.test_sca_empty) ... ok
+test_sca_incomplete (test_v2_evidence.Assessment.test_sca_incomplete) ... ok
+test_different_run (test_v2_evidence.Correlation.test_different_run) ... ok
+test_forged_control (test_v2_evidence.Correlation.test_forged_control) ... ok
+test_good (test_v2_evidence.Correlation.test_good) ... ok
+test_index_failed (test_v2_evidence.Correlation.test_index_failed) ... ok
+test_index_good (test_v2_evidence.Correlation.test_index_good) ... ok
+test_index_missing (test_v2_evidence.Correlation.test_index_missing) ... ok
+test_missing (test_v2_evidence.Correlation.test_missing) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 0.027s
+Ran 35 tests in 0.035s
 
 OK
-Static checks: {"json": 1, "python": 13, "shell": 2, "xml_svg": 2, "yaml": 7}
+Static checks: {"json": 1, "python": 18, "shell": 2, "xml_svg": 2, "yaml": 8}
 python3 scripts/validate.py
-Static checks: {"json": 1, "python": 13, "shell": 2, "xml_svg": 2, "yaml": 7}
+Static checks: {"json": 1, "python": 18, "shell": 2, "xml_svg": 2, "yaml": 8}
 
-Workflow trigger structure and five job names checked.
-External engines were not executed; Docker, Ansible and live GitHub/AWS access unavailable in packaging environment.
+Both GitHub workflow structures checked. The uploaded versions of all five owner-modified files were preserved. Offline tests used the container-installed Python/PyYAML, not a fresh install of the pinned dependency ranges. Docker, Wazuh, Ansible, external scanners, GitHub Actions and live endpoint assessments were not executed in this packaging environment.

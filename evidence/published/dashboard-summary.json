@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "kind": "dashboard",
+  "recorded_at_utc": "2026-12-04T10:08:18.851255+00:00",
+  "status": "pass",
+  "scope": "Local dashboard HTTPS response; CA and hostname validated; no login or UI rendering asserted",
+  "http_status": 302,
+  "tls_verified": true,
+  "elapsed_seconds": 0.024
+}

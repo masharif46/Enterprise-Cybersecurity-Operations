@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "kind": "agent",
+  "recorded_at_utc": "2026-12-04T08:55:47.156488+00:00",
+  "status": "pass",
+  "scope": "Operator-provided actual export; pass means validated evidence extraction, NOT a clean or compliant endpoint",
+  "active": true,
+  "version": "Wazuh v4.14.11"
+}

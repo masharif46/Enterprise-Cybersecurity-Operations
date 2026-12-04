@@ -10,6 +10,10 @@ This repository is a runnable lab starter, not a claim of completed SOC operatio
 
 ![Proposed lab architecture](docs/architecture.svg)
 
+## Version 2 — live validation and evidence
+
+Start with the [v2 upgrade and remaining execution guide](docs/next-version.md). This version preserves the uploaded CI and dependency updates and adds a manually dispatched live Wazuh workflow, TLS-verified dashboard readiness, native endpoint and assessment evidence import, synthetic incident correlation, and a [generated evidence index](docs/published-evidence.md). These are runnable tools, not pre-recorded security results. Actual dashboard screenshots require manual capture and review.
+
 ## What is implemented
 
 | Capability | Implementation | Live verification |
@@ -89,6 +93,9 @@ CONFIRM_LAB=YES make lab-down
 This preserves volumes and credentials. See [cleanup](docs/deployment-guide.md#cleanup) for intentional deletion on a disposable lab only.
 
 ## Evidence and case study
+
+- [V2 upgrade and remaining tests](docs/next-version.md)
+- [Published evidence index](docs/published-evidence.md) (`make evidence-summary`)
 
 - [Case study (fill in actual results)](docs/case-study.md)
 - [Detection catalog](docs/detection-catalog.md)

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "incident-review",
+  "recorded_at_utc": "2026-12-04T10:10:03.494260+00:00",
+  "status": "pass",
+  "scope": "Synthetic event correlation only; not a real compromise or completed incident response",
+  "run_id": "d3dcd0d0fcf844d3a012276002747437",
+  "positive_controls": 3,
+  "negative_controls": 1,
+  "correlation_verified": true,
+  "classification": "authorized synthetic exercise",
+  "analyst_disposition": "pending manual triage and documented closure"
+}
