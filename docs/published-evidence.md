@@ -15,10 +15,11 @@ Generated from reviewed summaries. Missing or invalid reports remain pending. A 
 | GitHub Security CI | Reviewed report present | 5/5 jobs successful | [ci-summary.json](../evidence/published/ci-summary.json) |
 | Read-only S3 posture | Pending / no valid published report | - | - |
 | Native endpoint active (export) | Reviewed report present | See report for scope and results | [agent-summary.json](../evidence/published/agent-summary.json) |
-| SCA result export | Reviewed report present | 1 policies; 116 passed, 128 failed, 35 invalid checks | [sca-summary.json](../evidence/published/sca-summary.json) |
+| SCA result export | Reviewed report present | 1 policies; 127 passed, 118 failed, 34 invalid checks | [sca-summary.json](../evidence/published/sca-summary.json) |
 | OpenSCAP result export | Reviewed report present | 219 passed; 127 failed; 0 errors | [openscap-summary.json](../evidence/published/openscap-summary.json) |
+| Targeted OpenSCAP remediation follow-up | Reviewed report present | 15 passed; 0 failed; 0 errors | [openscap-followup-summary.json](../evidence/published/openscap-followup-summary.json) |
 | Synthetic incident correlation | Reviewed report present | Replay/indexer correlation verified; analyst exercise review documented separately | [incident-review-summary.json](../evidence/published/incident-review-summary.json) |
 
-Review the scopes and exact measurements in each report. The dashboard check does not prove login; SCA/OpenSCAP imports can contain failing controls. Synthetic correlation is distinct from real incident response; the human review for this exercise is documented in [the triage report](../incident-response/reports/synthetic-replay-2026-12-04.md).
+Review the scopes and exact measurements in each report. The dashboard check does not prove login; SCA/OpenSCAP imports can contain failing controls. Synthetic correlation is distinct from real incident response; the human review for this exercise is documented in [the triage report](../incident-response/reports/synthetic-replay-2026-12-04.md). See the [endpoint remediation report](endpoint-remediation.md) for the targeted follow-up scope and residual findings.
 
 Dashboard screenshots require interactive dashboard access.

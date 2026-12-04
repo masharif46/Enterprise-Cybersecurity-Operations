@@ -59,4 +59,7 @@ class Correlation(unittest.TestCase):
     def test_index_good(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'dashboard-summary.json';p.write_text(json.dumps({'schema':1,'kind':'dashboard','status':'pass','recorded_at_utc':'2026-12-04T00:00:00Z','scope':'HTTPS only','http_status':200,'tls_verified':True,'elapsed_seconds':1}));self.assertIn('[dashboard-summary.json]',render(Path(d)))
+    def test_index_targeted_openscap_followup(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'openscap-followup-summary.json';p.write_text(json.dumps({'schema':1,'kind':'openscap-followup','status':'pass','recorded_at_utc':'2026-12-04T00:00:00Z','scope':'15 selected controls only','profile_id':'cis_level1_server_customized','total_rule_results':642,'outcomes':{'notselected':627,'pass':15}}));self.assertIn('Targeted OpenSCAP remediation follow-up | Reviewed report present | 15 passed; 0 failed; 0 errors',render(Path(d)))
 if __name__=='__main__':unittest.main()

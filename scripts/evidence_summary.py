@@ -5,7 +5,7 @@ import json,re,math
 from common import ROOT
 from publish import FIELDS
 
-LABELS={'rule-test':'Wazuh rule matching','replay':'Manager synthetic replay','indexer':'Indexed synthetic alerts','fim':'Manager native FIM','dashboard':'Dashboard HTTPS check','ansible':'Ansible execution and idempotence','suricata':'Suricata offline detection','yara':'YARA marker detection','ci':'GitHub Security CI','aws-posture':'Read-only S3 posture','agent':'Native endpoint active (export)','sca':'SCA result export','openscap':'OpenSCAP result export','incident-review':'Synthetic incident correlation'}
+LABELS={'rule-test':'Wazuh rule matching','replay':'Manager synthetic replay','indexer':'Indexed synthetic alerts','fim':'Manager native FIM','dashboard':'Dashboard HTTPS check','ansible':'Ansible execution and idempotence','suricata':'Suricata offline detection','yara':'YARA marker detection','ci':'GitHub Security CI','aws-posture':'Read-only S3 posture','agent':'Native endpoint active (export)','sca':'SCA result export','openscap':'OpenSCAP result export','openscap-followup':'Targeted OpenSCAP remediation follow-up','incident-review':'Synthetic incident correlation'}
 
 def metric(kind,d):
     # Only use numerical/boolean aggregate data; never inject private raw text into Markdown.
@@ -27,7 +27,7 @@ def metric(kind,d):
         rows=d['policies']
         if rows and all(type(r.get(k)) is int and r[k]>=0 for r in rows for k in ('passed','failed','invalid')):
             return f"{len(rows)} policies; {sum(r['passed'] for r in rows)} passed, {sum(r['failed'] for r in rows)} failed, {sum(r['invalid'] for r in rows)} invalid checks"
-    if kind=='openscap':
+    if kind in ('openscap','openscap-followup'):
         outcomes=d['outcomes']
         if isinstance(outcomes,dict) and all(type(outcomes.get(k,0)) is int and outcomes.get(k,0)>=0 for k in ('pass','fail','error')):return f"{outcomes.get('pass',0)} passed; {outcomes.get('fail',0)} failed; {outcomes.get('error',0)} errors"
     if kind=='incident-review' and d.get('correlation_verified') is True:return 'Replay/indexer correlation verified; analyst exercise review documented separately'
@@ -44,7 +44,7 @@ def render(directory):
                 if valid: observed=metric(kind,d)
             except (ValueError,TypeError,KeyError,AttributeError,OverflowError): valid=False
         lines.append(f'| {label} | '+(f'Reviewed report present | {observed} | [{path.name}](../evidence/published/{path.name}) |' if valid else 'Pending / no valid published report | - | - |'))
-    lines.extend(['','Review the scopes and exact measurements in each report. The dashboard check does not prove login; SCA/OpenSCAP imports can contain failing controls. Synthetic correlation is distinct from real incident response; the human review for this exercise is documented in [the triage report](../incident-response/reports/synthetic-replay-2026-12-04.md).','', 'Dashboard screenshots require interactive dashboard access.',''])
+    lines.extend(['','Review the scopes and exact measurements in each report. The dashboard check does not prove login; SCA/OpenSCAP imports can contain failing controls. Synthetic correlation is distinct from real incident response; the human review for this exercise is documented in [the triage report](../incident-response/reports/synthetic-replay-2026-12-04.md). See the [endpoint remediation report](endpoint-remediation.md) for the targeted follow-up scope and residual findings.','', 'Dashboard screenshots require interactive dashboard access.',''])
     return '\n'.join(lines)
 
 def main():

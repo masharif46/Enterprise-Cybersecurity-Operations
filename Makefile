@@ -48,7 +48,7 @@ aws-audit:
 publish:
 	$(PYTHON) scripts/publish.py "$(REPORT)"
 
-.PHONY: dashboard-check agent-evidence sca-evidence openscap-evidence incident-review evidence-summary
+.PHONY: dashboard-check agent-evidence sca-evidence openscap-evidence openscap-followup-evidence incident-review evidence-summary
 dashboard-check:
 	$(PYTHON) scripts/dashboard_check.py
 agent-evidence:
@@ -57,6 +57,8 @@ sca-evidence:
 	$(PYTHON) scripts/assessment.py sca "$(REPORT)"
 openscap-evidence:
 	$(PYTHON) scripts/assessment.py openscap "$(REPORT)"
+openscap-followup-evidence:
+	$(PYTHON) scripts/assessment.py openscap-followup "$(REPORT)"
 incident-review:
 	$(PYTHON) scripts/incident_review.py "$(REPLAY)" "$(INDEXER)"
 evidence-summary:

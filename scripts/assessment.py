@@ -61,15 +61,15 @@ def openscap(path):
     return {'profile_id':profile_id,'total_rule_results':len(ids),'outcomes':dict(sorted(outcomes.items()))}
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('kind',choices=['sca','agent','openscap']);p.add_argument('source',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('kind',choices=['sca','agent','openscap','openscap-followup']);p.add_argument('source',type=Path);a=p.parse_args()
     path=a.source.resolve()
     if RAW.resolve() not in path.parents:
         raise SystemExit('Store the private actual export under evidence/raw first; this command validates a saved export and does not query Wazuh or OpenSCAP.')
     if not path.is_file():
-        source={'agent':'an actual active non-manager agent API export','sca':'a completed SCA API export for an enrolled agent','openscap':'an actual XCCDF 1.2 TestResult XML export'}[a.kind]
+        source={'agent':'an actual active non-manager agent API export','sca':'a completed SCA API export for an enrolled agent','openscap':'an actual XCCDF 1.2 TestResult XML export','openscap-followup':'an actual targeted XCCDF 1.2 TestResult XML export'}[a.kind]
         raise SystemExit(f'Export file not found: {path}. Save {source} under evidence/raw, then rerun this command.')
     try:
-        if a.kind=='openscap': data=openscap(path)
+        if a.kind in ('openscap','openscap-followup'): data=openscap(path)
         else:
             if path.stat().st_size>20*1024*1024: raise ValueError('Oversize JSON')
             doc=json.loads(path.read_text()); data={'policies':sca(doc)} if a.kind=='sca' else agent(doc)

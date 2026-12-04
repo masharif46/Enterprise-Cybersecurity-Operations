@@ -19,7 +19,7 @@ Demonstrate reproducible monitoring, detection validation, scoped Linux baseline
 | Native FIM | File-added event observed, Wazuh rule 554 |
 | Ansible | Staged baseline executed twice; second-run changes: 0; this is staging, not host hardening |
 | Suricata / YARA | Offline synthetic PCAP and harmless marker/benign controls passed; these do not establish general malware or network-threat coverage |
-| Endpoint assessment | Active Wazuh agent export validated. SCA: 116 pass, 128 fail, 35 invalid. OpenSCAP: 219 pass, 127 fail, 61 not applicable, 235 not selected. Findings are not remediated by this evidence. |
+| Endpoint assessment | Active Wazuh agent. After selected remediation: SCA 127 pass, 118 fail, 34 not applicable; targeted USG follow-up passed 15 selected controls. The earlier full OpenSCAP profile had 219 pass and 127 fail. Remaining findings are open. |
 | Dashboard | Local HTTPS response had CA and hostname verification. Browser login and rendered UI were not verified. |
 
 Detailed aggregate reports are in [published evidence](published-evidence.md). Evidence means the specific check passed; it is not a compliance certification or production assurance.
@@ -30,7 +30,7 @@ The matching replay and indexer records show three expected synthetic detections
 
 ## Limitations and remaining work
 
-The live browser surface was unavailable during completion, so dashboard login and authentic dashboard screenshots could not be captured. Endpoint findings need human review and approved remediation followed by rescans; they remain findings. AWS posture was not assessed. These limitations are explicitly retained in the [execution checklist](test-results.md).
+The live browser surface was unavailable during completion, so dashboard login and authentic dashboard screenshots could not be captured. The [endpoint remediation report](endpoint-remediation.md) documents selected controls and remaining findings. A full post-change CIS audit, reboot, and further remediation remain outstanding. AWS posture was not assessed. These limitations are explicitly retained in the [execution checklist](test-results.md).
 
 ## Engineering trade-offs
 
