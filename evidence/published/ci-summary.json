@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "ci",
+  "recorded_at_utc": "2026-12-04T10:10:39.285322+00:00",
+  "status": "pass",
+  "scope": "GitHub Security CI run; does not test full Wazuh or cloud deployment",
+  "run_id": "47311151401",
+  "commit": "490408b4efbed9c13da88ae2fa2a4b7811d65dfe",
+  "url": "https://github.com/masharif46/Enterprise-Cybersecurity-Operations/actions/runs/47311151401",
+  "jobs": [
+    {
+      "name": "Offline detection engines",
+      "conclusion": "success"
+    },
+    {
+      "name": "Trivy filesystem scan",
+      "conclusion": "success"
+    },
+    {
+      "name": "Static and unit checks",
+      "conclusion": "success"
+    },
+    {
+      "name": "Ansible staging idempotence",
+      "conclusion": "success"
+    },
+    {
+      "name": "Secrets scan",
+      "conclusion": "success"
+    }
+  ]
+}

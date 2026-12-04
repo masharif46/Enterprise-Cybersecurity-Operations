@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "kind": "suricata",
+  "recorded_at_utc": "2026-12-04T09:48:29.806957+00:00",
+  "status": "pass",
+  "scope": "offline synthetic PCAP; two UDP frames, no network traffic",
+  "expected_alerts": 1,
+  "observed_alerts": 1
+}

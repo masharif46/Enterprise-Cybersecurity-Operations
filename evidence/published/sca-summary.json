@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "sca",
+  "recorded_at_utc": "2026-12-04T08:55:47.229682+00:00",
+  "status": "pass",
+  "scope": "Operator-provided actual export; pass means validated evidence extraction, NOT a clean or compliant endpoint",
+  "policies": [
+    {
+      "policy_id": "cis_ubuntu24-04",
+      "passed": 116,
+      "failed": 128,
+      "invalid": 35,
+      "total": 279,
+      "scan_end": "2026-12-04T08:50:45+00:00"
+    }
+  ]
+}

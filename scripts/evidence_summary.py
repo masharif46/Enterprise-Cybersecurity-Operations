@@ -15,7 +15,7 @@ def metric(kind,d):
             text=f"{sum(c['passed'] for c in cases)}/{len(cases)} controls passed"
             if kind=='replay':
                 latency=d.get('observed_detection_seconds_upper_bound',{})
-                if isinstance(latency,dict) and latency and all(type(v) in (float,int) and math.isfinite(v) and v>=0 for v in latency.values()): text+=f"; maximum observed detection upper bound {max(latency):.3f} s"
+                if isinstance(latency,dict) and latency and all(type(v) in (float,int) and math.isfinite(v) and v>=0 for v in latency.values()): text+=f"; maximum observed detection upper bound {max(latency.values()):.3f} s"
             return text
     if kind=='fim' and d.get('event')=='added': return 'Native file-added event observed'
     if kind=='dashboard' and d.get('tls_verified') is True: return 'CA and hostname verified (no login assertion)'
@@ -30,7 +30,7 @@ def metric(kind,d):
     if kind=='openscap':
         outcomes=d['outcomes']
         if isinstance(outcomes,dict) and all(type(outcomes.get(k,0)) is int and outcomes.get(k,0)>=0 for k in ('pass','fail','error')):return f"{outcomes.get('pass',0)} passed; {outcomes.get('fail',0)} failed; {outcomes.get('error',0)} errors"
-    if kind=='incident-review' and d.get('correlation_verified') is True:return 'Replay/indexer correlation verified; analyst closure pending'
+    if kind=='incident-review' and d.get('correlation_verified') is True:return 'Replay/indexer correlation verified; analyst exercise review documented separately'
     return 'See report for scope and results'
 
 def render(directory):
@@ -44,7 +44,7 @@ def render(directory):
                 if valid: observed=metric(kind,d)
             except (ValueError,TypeError,KeyError,AttributeError,OverflowError): valid=False
         lines.append(f'| {label} | '+(f'Reviewed report present | {observed} | [{path.name}](../evidence/published/{path.name}) |' if valid else 'Pending / no valid published report | - | - |'))
-    lines.extend(['','Review the scopes and exact measurements in each report. The dashboard check does not prove login; SCA/OpenSCAP imports can contain failing controls; incident correlation is not incident closure.','', 'Add manually reviewed dashboard screenshots and incident analyst notes separately.',''])
+    lines.extend(['','Review the scopes and exact measurements in each report. The dashboard check does not prove login; SCA/OpenSCAP imports can contain failing controls. Synthetic correlation is distinct from real incident response; the human review for this exercise is documented in [the triage report](../incident-response/reports/synthetic-replay-2026-12-04.md).','', 'Dashboard screenshots require interactive dashboard access.',''])
     return '\n'.join(lines)
 
 def main():

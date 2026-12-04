@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "ansible",
+  "recorded_at_utc": "2026-12-04T09:48:15.073438+00:00",
+  "status": "pass",
+  "scope": "real Ansible execution on isolated staging tree (not live system hardening)",
+  "mode": "stage",
+  "runs": [
+    [
+      {
+        "ok": 10,
+        "changed": 4,
+        "unreachable": 0,
+        "failed": 0,
+        "skipped": 2,
+        "rescued": 0,
+        "ignored": 0
+      }
+    ],
+    [
+      {
+        "ok": 10,
+        "changed": 0,
+        "unreachable": 0,
+        "failed": 0,
+        "skipped": 2,
+        "rescued": 0,
+        "ignored": 0
+      }
+    ]
+  ],
+  "return_codes": [
+    0,
+    0
+  ]
+}
