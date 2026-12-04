@@ -15,6 +15,7 @@ FIELDS={
  'agent':('scope','active','version'),
  'sca':('scope','policies'),
  'openscap':('scope','profile_id','total_rule_results','outcomes'),
+ 'openscap-post':('scope','profile_id','total_rule_results','outcomes','selected_rules','comparison','baseline_outcomes','transitions','residual_failed'),
  'openscap-followup':('scope','profile_id','total_rule_results','outcomes'),
  'incident-review':('scope','run_id','positive_controls','negative_controls','correlation_verified','classification','analyst_disposition'),
  'aws-posture':('scope','checks'),

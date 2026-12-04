@@ -5,7 +5,7 @@ import json,re,math
 from common import ROOT
 from publish import FIELDS
 
-LABELS={'rule-test':'Wazuh rule matching','replay':'Manager synthetic replay','indexer':'Indexed synthetic alerts','fim':'Manager native FIM','dashboard':'Dashboard HTTPS check','ansible':'Ansible execution and idempotence','suricata':'Suricata offline detection','yara':'YARA marker detection','ci':'GitHub Security CI','aws-posture':'Read-only S3 posture','agent':'Native endpoint active (export)','sca':'SCA result export','openscap':'OpenSCAP result export','openscap-followup':'Targeted OpenSCAP remediation follow-up','incident-review':'Synthetic incident correlation'}
+LABELS={'rule-test':'Wazuh rule matching','replay':'Manager synthetic replay','indexer':'Indexed synthetic alerts','fim':'Manager native FIM','dashboard':'Dashboard HTTPS check','dashboard-browser':'Authenticated dashboard screenshots','ansible':'Ansible execution and idempotence','suricata':'Suricata offline detection','yara':'YARA marker detection','ci':'GitHub Security CI','aws-posture':'Read-only S3 posture','agent':'Native endpoint active (export)','sca':'SCA result export','openscap':'OpenSCAP result export','openscap-followup':'Targeted OpenSCAP remediation follow-up','openscap-post':'Full-profile OpenSCAP post-audit','incident-review':'Synthetic incident correlation'}
 
 def metric(kind,d):
     # Only use numerical/boolean aggregate data; never inject private raw text into Markdown.
@@ -27,7 +27,8 @@ def metric(kind,d):
         rows=d['policies']
         if rows and all(type(r.get(k)) is int and r[k]>=0 for r in rows for k in ('passed','failed','invalid')):
             return f"{len(rows)} policies; {sum(r['passed'] for r in rows)} passed, {sum(r['failed'] for r in rows)} failed, {sum(r['invalid'] for r in rows)} invalid checks"
-    if kind in ('openscap','openscap-followup'):
+    if kind=='dashboard-browser' and d.get('authenticated') is True and d.get('tls_verified') is True: return f"{len(d['views'])} reviewed screenshot view(s); authenticated UI"
+    if kind in ('openscap','openscap-followup','openscap-post'):
         outcomes=d['outcomes']
         if isinstance(outcomes,dict) and all(type(outcomes.get(k,0)) is int and outcomes.get(k,0)>=0 for k in ('pass','fail','error')):return f"{outcomes.get('pass',0)} passed; {outcomes.get('fail',0)} failed; {outcomes.get('error',0)} errors"
     if kind=='incident-review' and d.get('correlation_verified') is True:return 'Replay/indexer correlation verified; analyst exercise review documented separately'
@@ -40,11 +41,17 @@ def render(directory):
         if path.is_file():
             try:
                 d=json.loads(path.read_text())
-                valid=d.get('schema')==1 and d.get('kind')==kind and d.get('status')=='pass' and all(k in d for k in FIELDS[kind]) and bool(re.fullmatch(r'[0-9TtZz:+. -]{10,40}',d.get('recorded_at_utc','')))
+                valid=d.get('schema')==1 and d.get('kind')==kind and d.get('status')=='pass' and all(k in d for k in (('scope','tls_verified','authenticated','wazuh_version','views','screenshots','elapsed_seconds') if kind=='dashboard-browser' else FIELDS[kind])) and bool(re.fullmatch(r'[0-9TtZz:+. -]{10,40}',d.get('recorded_at_utc','')))
+                if valid and kind=='dashboard-browser':
+                    import hashlib
+                    captures=d['screenshots']; valid=d['authenticated'] is True and d['tls_verified'] is True and bool(captures) and d['views']==[x['view'] for x in captures]
+                    for x in captures:
+                        f=(directory/x['file']).resolve()
+                        valid=valid and directory.resolve() in f.parents and f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest()==x['sha256']
                 if valid: observed=metric(kind,d)
             except (ValueError,TypeError,KeyError,AttributeError,OverflowError): valid=False
         lines.append(f'| {label} | '+(f'Reviewed report present | {observed} | [{path.name}](../evidence/published/{path.name}) |' if valid else 'Pending / no valid published report | - | - |'))
-    lines.extend(['','Review the scopes and exact measurements in each report. The dashboard check does not prove login; SCA/OpenSCAP imports can contain failing controls. Synthetic correlation is distinct from real incident response; the human review for this exercise is documented in [the triage report](../incident-response/reports/synthetic-replay-2026-12-04.md). See the [endpoint remediation report](endpoint-remediation.md) for the targeted follow-up scope and residual findings.','', 'Dashboard screenshots require interactive dashboard access.',''])
+    lines.extend(['','Review the scopes and exact measurements in each report. The dashboard check does not prove login; SCA/OpenSCAP imports can contain failing controls. Synthetic correlation is distinct from real incident response; the human review for this exercise is documented in [the triage report](../incident-response/reports/synthetic-replay-2026-12-04.md). See the [endpoint remediation report](endpoint-remediation.md) for the targeted follow-up scope and residual findings.','', 'For headless browser capture, reviewed screenshots, and a full-profile post-audit, see [v3 completion guide](v3-completion.md). Screenshots are separate from HTTPS readiness and must be reviewed before publication.',''])
     return '\n'.join(lines)
 
 def main():

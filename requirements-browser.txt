@@ -1,0 +1,2 @@
+# Browser runtime is optional; verified upstream release, Dec 1 2026.
+playwright==1.65.3

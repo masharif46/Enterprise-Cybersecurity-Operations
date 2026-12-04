@@ -10,9 +10,13 @@ This repository is a runnable lab starter, not a claim of completed SOC operatio
 
 ![Proposed lab architecture](docs/architecture.svg)
 
-## Version 2 — live validation and evidence
+## Version 3 — headless browser and audit completion
 
-Start with the [v2 upgrade and remaining execution guide](docs/next-version.md). This version preserves the uploaded CI and dependency updates and adds a manually dispatched live Wazuh workflow, TLS-verified dashboard readiness, native endpoint and assessment evidence import, synthetic incident correlation, and a [generated evidence index](docs/published-evidence.md). These are runnable tools, not pre-recorded security results. Actual dashboard screenshots require manual capture and review.
+The uploaded v2 results are preserved: 14 reviewed aggregate reports, the incident exercise, and the targeted remediation evidence. The remaining gaps are authenticated dashboard rendering, actual screenshot capture/publication, a full post-remediation CIS audit, and residual endpoint findings. Start with [v3 completion guide](docs/v3-completion.md) and [headless browser capture](docs/browser-capture.md). The browser runs directly on the Linux lab host without a graphical desktop. No fabricated screenshots or new live results are included.
+
+## Version 2 — historical live validation and evidence
+
+Start with the [v2 upgrade and remaining execution guide](docs/next-version.md). This version preserves the uploaded CI and dependency updates and adds a manually dispatched live Wazuh workflow, TLS-verified dashboard readiness, native endpoint and assessment evidence import, synthetic incident correlation, and a [generated evidence index](docs/published-evidence.md). These are runnable tools, not pre-recorded security results. At v2, actual dashboard screenshots were blocked; v3 adds a headless capture tool and still requires human review.
 
 ## What is implemented
 
@@ -56,7 +60,7 @@ make lab-status
 
 `make prepare` downloads the official version specified in `wazuh/version.txt`, generates private passwords, adjusts Compose port bindings and configures the test log and monitored directory. The generated stack, secrets and certificates live in `.lab/` (gitignored). It does not include pre-downloaded Wazuh images. First boot requires network access. Keep `.lab` alongside persistent volumes; do not re-generate passwords over existing state.
 
-Open **https://localhost:8443** in your own lab browser. Username: `admin`. Read the generated admin password privately from `.lab/credentials.json`; do not paste it into a screenshot or log. Verify the local self-signed certificate against the generated lab CA. See [deployment guide](docs/deployment-guide.md) for an SSH tunnel, certificate instructions, readiness and troubleshooting.
+Open the dashboard using the verified certificate hostname as documented, or use the [headless browser capture](docs/browser-capture.md) on the lab host. Username: `admin`. Read the generated admin password privately from `.lab/credentials.json`; do not paste it into a screenshot or log. Verify the local self-signed certificate against the generated lab CA. See [deployment guide](docs/deployment-guide.md) for an SSH tunnel, certificate instructions, readiness and troubleshooting.
 
 ```bash
 make rule-test
@@ -70,7 +74,7 @@ Each test prints the exact `evidence/raw/...json` path. Use the passing replay r
 make indexer-check REPORT=evidence/raw/ACTUAL_REPLAY_REPORT.json
 ```
 
-Replace ACTUAL_REPLAY_REPORT.json with the exact printed filename. Review the dashboard's synthetic events using the run ID from the replay report, and capture your own screenshot.
+Replace ACTUAL_REPLAY_REPORT.json with the exact printed filename. Review the dashboard's synthetic events using the run ID from the replay report, and use the v3 capture workflow for real reviewed screenshots.
 
 ### Additional checks
 
@@ -94,10 +98,11 @@ This preserves volumes and credentials. See [cleanup](docs/deployment-guide.md#c
 
 ## Evidence and case study
 
+- [V3 completion guide](docs/v3-completion.md)
 - [V2 upgrade and remaining tests](docs/next-version.md)
 - [Published evidence index](docs/published-evidence.md) (`make evidence-summary`)
 
-- [Case study (fill in actual results)](docs/case-study.md)
+- [Historical v2 case study](docs/case-study.md)
 - [Detection catalog](docs/detection-catalog.md)
 - [Threat model](docs/threat-model.md)
 - [Incident-response runbook](incident-response/runbooks/triage.md)

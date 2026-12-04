@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "dashboard-browser",
+  "recorded_at_utc": "2026-12-04T17:51:38.539017+00:00",
+  "status": "pass",
+  "scope": "Authenticated local Wazuh dashboard rendering; screenshots private until reviewed; not proof of production health or compliance",
+  "tls_verified": true,
+  "authenticated": true,
+  "wazuh_version": "4.14.11",
+  "views": [
+    "overview"
+  ],
+  "elapsed_seconds": 13.548,
+  "screenshots": [
+    {
+      "view": "overview",
+      "file": "screenshots/dashboard-capture-d5da190ff997402c8bd1aef7e85bca26/overview.png",
+      "sha256": "6d57ec010c7eea9dbce4796334b3bb630809c2e9996b2c8d5f48cf2d8899762c"
+    }
+  ]
+}

@@ -6,6 +6,11 @@ on:
         description: 'Type RUN-LAB to authorize a temporary isolated GitHub-hosted lab'
         required: true
         type: string
+      browser:
+        description: 'Verify headless login/rendering (screenshots remain on ephemeral runner; no image upload)'
+        required: false
+        type: boolean
+        default: true
 permissions:
   contents: read
 jobs:
@@ -54,6 +59,18 @@ jobs:
         env:
           CONFIRM_LAB: 'YES'
         run: make fim
+      - name: Install headless browser
+        if: inputs.browser
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3-tools
+          python -m pip install -r requirements-browser.txt
+          python -m playwright install --with-deps chromium
+      - name: Authenticated dashboard capture
+        if: inputs.browser
+        env:
+          CONFIRM_LAB: 'YES'
+        run: make browser-capture
       - name: Upload aggregate reports only
         if: always()
         uses: actions/upload-artifact@v7.0.2
@@ -66,6 +83,7 @@ jobs:
             evidence/raw/indexer-*.json
             evidence/raw/incident-review-*.json
             evidence/raw/fim-*.json
+            evidence/raw/dashboard-browser-*.json
           if-no-files-found: warn
           retention-days: 14
       - name: Stop disposable lab
